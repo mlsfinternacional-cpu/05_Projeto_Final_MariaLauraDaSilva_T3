@@ -44,7 +44,7 @@ Elas são utilizadas como **contexto qualitativo para a interpretação dos resu
 A intenção é aproximar duas perspectivas:
 
 > **o que os dados públicos mostram sobre o dispêndio em CT&I**
->
+
 > **e como a política de inovação está sendo apresentada e operacionalizada no território.**
 
 Assim, o trabalho permanece centrado na pergunta original e na análise exploratória da base, sem transformar o projeto em uma avaliação abrangente do programa SC Mais Inovação.
@@ -98,9 +98,36 @@ A combinação `ANO + INDICADOR` foi utilizada para verificar a granularidade e 
 
 A partir da estrutura identificada na fonte, foi definido um **Star Schema simplificado**, adequado à pergunta de investigação.
 
-![Modelo de dados](imagens/Modelo_decidido.jpeg)
-
 ### Modelo adotado
+
+```mermaid
+erDiagram
+    DIM_INDICADOR ||--o{ FATO_INDICADORES_VALOR : "indicador"
+    DIM_ANO ||--o{ FATO_INDICADORES_VALOR : "ano"
+
+    DIM_INDICADOR {
+        TEXT INDICADOR PK
+        TEXT DESCRICAO_INDICADOR
+        TEXT TIPO_INDICADOR
+        TEXT GRUPO_INDICADOR
+        TEXT FONTE_INDICADOR
+        TEXT ELABORACAO_INDICADOR
+        TEXT NOTAS_ESPECIFICAS
+        TEXT LINK_NOTAS_METODOLOGICAS
+    }
+
+    DIM_ANO {
+        INTEGER ANO PK
+    }
+
+    FATO_INDICADORES_VALOR {
+        INTEGER ANO FK
+        TEXT INDICADOR FK
+        REAL VALOR
+    }
+```
+
+O modelo principal é composto por:
 
 - `DIM_INDICADOR`
 - `FATO_INDICADORES_VALOR`
@@ -111,20 +138,43 @@ A partir da estrutura identificada na fonte, foi definido um **Star Schema simpl
 **FATO_INDICADORES_VALOR**
 
 - **Grão:** um indicador em determinado ano
-- **Métrica:** valor
+- **Métrica:** `VALOR`
 - **Chave lógica:** `ANO + INDICADOR`
+
+O campo `VALOR` é numérico e sua interpretação depende do campo `TIPO_INDICADOR`, que identifica tipos como:
+
+- `Numero`
+- `Percentual`
+- `Valor_Corrente_BRL`
+- `Valor_Corrente_USD`
+- `Valor_Deflacionada_BRL`
 
 ### Dimensão indicador
 
 **DIM_INDICADOR**
 
-Contém os atributos necessários para contextualizar e interpretar os indicadores.
+Contém os atributos necessários para contextualizar e interpretar os indicadores:
+
+- `INDICADOR`
+- `DESCRICAO_INDICADOR`
+- `TIPO_INDICADOR`
+- `GRUPO_INDICADOR`
+- `FONTE_INDICADOR`
+- `ELABORACAO_INDICADOR`
+- `NOTAS_ESPECIFICAS`
+- `LINK_NOTAS_METODOLOGICAS`
 
 ### Dimensão temporal
 
 **DIM_ANO**
 
 Organiza a dimensão temporal para análise da evolução dos indicadores.
+
+### Estruturas de origem analisadas e não promovidas ao modelo principal
+
+Durante o conhecimento da fonte, também foram analisadas estruturas auxiliares e de contexto, incluindo `TABELA_UF`, `TABELA_UNIVERSIDADE`, `TABELAS` e `ESTUDO`.
+
+Essas estruturas não foram incorporadas ao modelo dimensional principal porque, para o recorte adotado, não foi estabelecida uma chave de ligação direta com a tabela fato que justificasse sua promoção a dimensões analíticas.
 
 ---
 
@@ -223,8 +273,8 @@ Uma das perguntas orientadoras nessa etapa será:
 ├── data/
 ├── docs/
 ├── imagens/
-│   ├── Fluxo_da_analise.jpeg
-│   └── Modelo_decidido.jpeg
+│   └── Fluxo_da_analise.jpeg
 ├── .gitignore
 ├── mapa_operacional_enquadramento_avaliacao.md
 └── README.md
+```
