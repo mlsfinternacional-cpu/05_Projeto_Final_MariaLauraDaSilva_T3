@@ -11,6 +11,7 @@ __pycache__/
 # VARIÁVEIS DE AMBIENTE / SEGREDOS
 .env
 .env.*
+!.env.example
 
 # CONFIGURAÇÕES LOCAIS DO VS CODE
 .vscode/
@@ -18,6 +19,7 @@ __pycache__/
 # ARQUIVOS TEMPORÁRIOS DO SISTEMA
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # ARQUIVOS TEMPORÁRIOS DO EXCEL / LIBREOFFICE
 ~$*.xlsx
@@ -27,26 +29,30 @@ Thumbs.db
 # ARQUIVOS TEMPORÁRIOS / LOCK
 *.lock
 
-# ARQUIVOS DO R
+# ARQUIVOS DO R (fora do pipeline Python)
 *.RData
 .Rhistory
 .Rproj.user/
 
-# ARQUIVOS DERIVADOS DA BASE PÚBLICA
+# BANCO SQLITE GERADO PELO carga_sqlite.py
+# (regenerável a partir do XLSX do MCTI; não versionar)
+data/*.db
+
+# FORMATOS ALTERNATIVOS DA BASE PÚBLICA
 data/*.json
 data/*.RData
 
-# DOCUMENTAÇÃO CONCEITUAL DO SCOUT
-docs/referencias/Scout_Conceito.md
-docs/referencias/Scout_Diretrizes_Metodologicas.md
-docs/referencias/Scout_Especificacao_Tecnica.md
-
 # DOCUMENTAÇÃO DE PROCESSO / BASTIDORES
+# (roteiros e diários ficam na pasta de trabalho, fora do repositório)
 docs/referencias/FAPESC/
 docs/referencias/Notas_Evolucao/
-Diario_Ambiente_Python_Git_Windows_organizado.md
+docs/referencias/edital/
+docs/referencias/Scout_*.md
+docs/referencias/MCTI/SCOUT_*.md
+Diario_*.md
 mapa_avaliação_M1_13.md
 mapa_operacional_enquadramento_avaliacao*
 
-# IMAGEM CONCEITUAL ANTERIOR DO SCOUT
+# IMAGENS DE PROCESSO
 imagens/conceito.jpeg
+imagens/Modelo_conceitual*.jpeg
