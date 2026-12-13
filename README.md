@@ -1,4 +1,4 @@
-# Projeto Final — Dispêndio em Ciência, Tecnologia e Inovação em Santa Catarina
+# Projeto Final — Dispêndio estadual em Ciência e Tecnologia em Santa Catarina
 
 **Maria Laura Corrêa da Silva · T3 · Visualização de Dados e Business Intelligence**
 
@@ -10,89 +10,125 @@
 
 - [Objetivo](#-objetivo)
 - [Pergunta de investigação](#-pergunta-de-investigação)
+- [Escopo e resultados esperados](#-escopo-e-resultados-esperados)
 - [Dados](#️-dados)
 - [Modelagem](#️-modelagem)
 - [Metodologia](#-metodologia)
 - [Análise](#-análise)
-- [Painéis](#️-painéis)
+- [Aplicações de BI](#️-aplicações-de-bi)
 - [Resultados](#-resultados)
-- [Limitações](#️-limitações)
+- [Discussão e conclusão](#-discussão-e-conclusão)
+- [Aplicação profissional](#-aplicação-profissional)
+- [Comparação entre as ferramentas](#-comparação-entre-as-ferramentas)
+- [Limitações e melhorias futuras](#️-limitações-e-melhorias-futuras)
 - [Tecnologias e ferramentas](#️-tecnologias-e-ferramentas)
 - [Estrutura](#-estrutura)
 - [Como executar](#️-como-executar)
 - [Versionamento](#-versionamento)
-- [Vídeo](#-vídeo)
+- [Glossário](#-glossário)
+- [Créditos e referências](#-créditos-e-referências)
+- [Links de entrega](#-links-de-entrega)
 - [Licença](#-licença)
 
 ---
 
 ## 🎯 Objetivo
 
-Analisar como evoluiu o dispêndio estadual em Ciência, Tecnologia e Inovação (CT&I) em Santa Catarina ao longo do tempo, a partir de dados públicos do Ministério da Ciência, Tecnologia e Inovação (MCTI).
+Analisar a evolução do dispêndio do governo estadual de Santa Catarina em Ciência e Tecnologia (C&T) entre 2000 e 2023, a partir de dados públicos do Ministério da Ciência, Tecnologia e Inovação (MCTI).
 
-O projeto constrói o caminho completo: conhecimento da fonte, modelagem dimensional, banco SQLite, consultas SQL, análise exploratória em Python e visualização em duas frentes de BI — Streamlit e Looker Studio — respondendo à mesma pergunta.
+O projeto percorre o caminho completo — conhecimento da fonte, modelagem dimensional, banco SQLite, consultas SQL, análise exploratória em Python e duas frentes de BI, Streamlit e Looker Studio, respondendo à mesma pergunta. A análise é descritiva e não estabelece relações de causa e efeito. A inovação é o campo em que o tema se insere; os indicadores do núcleo medem C&T, não inovação diretamente.
 
-A análise é descritiva e não estabelece relações de causa e efeito.
-
-> **Trajetória do projeto:** este trabalho começou como proposta para o projeto avaliativo do Módulo 1, com a estruturação da fonte e a modelagem. Naquela etapa, o edital definiu um dataset específico (base de RH) e o projeto foi pausado. No Módulo 2, com tema livre, ele foi retomado e reestruturado como projeto final.
+> **Trajetória do projeto:** começou como proposta para o projeto avaliativo do Módulo 1, com a estruturação da fonte e a modelagem. Naquela etapa, o edital definiu um dataset específico (base de RH) e o projeto foi pausado. No Módulo 2, com tema livre, foi retomado e reestruturado como projeto final.
 
 ---
 
 ## 🔎 Pergunta de investigação
 
-**Como evoluiu o dispêndio estadual em Ciência, Tecnologia e Inovação em Santa Catarina ao longo do tempo?**
+**Como se comportou, entre 2000 e 2023, o dispêndio estadual de Santa Catarina em Ciência e Tecnologia, e como ele se compara ao de Paraná, Rio Grande do Sul e da Região Sul?**
+
+P&D é pesquisa e desenvolvimento; ACTC, atividades científicas e técnicas correlatas. Na base do MCTI, o dispêndio em C&T se divide nesses dois componentes.
+
+“Estadual” é o dispêndio do **governo estadual**, incluindo suas instituições estaduais de ensino superior, levantado nos Balanços Gerais dos Estados — não todo o gasto realizado no território catarinense. Dispêndios federais e empresariais em Santa Catarina ficam fora do recorte, conforme as [notas metodológicas do MCTI](https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores/paginas/recursos-aplicados/notas-metodologicas/recursos-aplicados-governos-estaduais-notas-metodologicas).
+
+**Subperguntas:**
+
+1. **Evolução** — Qual foi a trajetória do dispêndio entre 2000 e 2023, e em quais anos houve viradas, acelerações ou retrações?
+2. **Composição** — Como o dispêndio se divide entre P&D e ACTC ao longo do tempo?
+3. **Peso nas receitas** — Qual foi o peso do dispêndio em C&T e em P&D nas receitas totais do estado?
+4. **Posição relativa** — Como Santa Catarina se posiciona frente a Paraná, Rio Grande do Sul e à Região Sul?
+
+Os valores monetários da base são correntes (nominais): em 24 anos, misturam esforço real com inflação. Por isso, a medida principal da evolução é o **percentual em relação às receitas totais**; os valores em R$ servem à composição P&D × ACTC e a comparações dentro do mesmo ano. Deflacionar com índice externo é possibilidade futura, que exigiria documentar uma segunda fonte.
 
 **Recorte analítico:**
 
-- **UF:** Santa Catarina — SC
-- **Tema:** dispêndio estadual em Ciência, Tecnologia e Inovação
-- **Dimensão temporal:** ano
+- **UF:** Santa Catarina, com Paraná, Rio Grande do Sul e Região Sul como referências
+- **Tema:** dispêndio estadual em C&T, dividido em P&D e ACTC
+- **Período:** 2000 a 2023 — a série termina em 2023, embora a publicação da base seja de 2025
 - **Granularidade:** um indicador em determinado ano
-- **Público:** gestores públicos, empresas e agentes do ecossistema de inovação catarinense interessados em acompanhar o investimento estadual em CT&I
+- **Indicadores do núcleo:** lista explícita no ETL (detalhes em Modelagem); orçamento executado em P&D, pós-graduação e UDESC ficam como complemento
+- **Público:** em camadas de aderência:
+  - quem decide e financia — SCTI, FAPESC, Secretaria de Estado do Planejamento, prefeituras e agentes municipais do SC Mais Inovação;
+  - quem produz conhecimento — UDESC, UFSC, IFSC, IFC, EPAGRI, Fundação CERTI;
+  - quem articula o ecossistema — ACATE e seus polos regionais, Rede Catarinense de Centros de Inovação, Sebrae/SC e associações comerciais com núcleos de inovação;
+  - quem usa o ambiente para inovar — empresas de tecnologia e startups catarinenses.
 
 ### Contexto de campo
 
-Durante o desenvolvimento deste projeto, participei de uma reunião da ACIF na qual foi apresentada a política **SC Mais Inovação**, da Secretaria de Ciência, Tecnologia e Inovação de Santa Catarina, incluindo desenvolvimento regional, centros e agentes de inovação, conexão entre empresas, startups, academia e governo, financiamento, governança e mapeamento de demandas.
+Este projeto nasce dentro do ecossistema catarinense de inovação, onde a autora se insere a partir do SCTEC, programa estadual de qualificação profissional executado pelo SENAI/SC, no qual desenvolve este trabalho. Em paralelo, o estado mantém o **SC Mais Inovação**, programa da Secretaria de Estado da Ciência, Tecnologia e Inovação (SCTI) voltado ao fortalecimento do ecossistema nas 21 microrregiões, com centros e agentes de inovação, conexão entre empresas, startups, academia e governo, financiamento, governança e mapeamento de demandas municipais.
 
-Essas informações **não são incorporadas à série histórica do MCTI como dados quantitativos**. Elas são utilizadas como **contexto qualitativo para a interpretação dos resultados**, mantendo separadas a evidência da base e as observações de campo:
+São programas de naturezas diferentes: o SCTEC forma pessoas; o SC Mais Inovação articula o território. Este projeto se situa no encontro dos dois — uma análise de dados sobre o financiamento público da ciência catarinense, produzida dentro do próprio ecossistema que ela estuda.
 
-> **o que os dados públicos mostram sobre o dispêndio em CT&I** e **como a política de inovação está sendo apresentada e operacionalizada no território.**
+Essas informações entram como **contexto qualitativo para a interpretação**, sem serem incorporadas à série do MCTI como dados quantitativos: de um lado, o que os dados públicos mostram sobre o dispêndio em C&T; do outro, como a política de inovação está sendo apresentada e operacionalizada no território.
+
+---
+
+## 🎯 Escopo e resultados esperados
+
+**O que será analisado:** as quatro subperguntas acima, a partir dos indicadores estaduais da base do MCTI.
+
+**Entregas pretendidas:** base tratada única e reproduzível, notebooks de EDA e estatística, aplicação Streamlit publicada e painel Looker Studio respondendo à mesma pergunta, resultados com evidências indicadas e discussão que diferencie observação, hipótese e recomendação.
+
+**O que não será tratado:** causalidade entre investimento e resultados econômicos ou sociais; avaliação de impacto de políticas públicas; comparação entre estados em valores absolutos — a posição relativa usa o percentual das receitas totais; soma de indicadores de tipos diferentes para fabricar um total que a fonte não oferece.
 
 ---
 
 ## 🗂️ Dados
 
-**Instituição:** Ministério da Ciência, Tecnologia e Inovação — MCTI
+- **Instituição:** Ministério da Ciência, Tecnologia e Inovação — MCTI
+- **Base:** Indicadores Nacionais de Ciência, Tecnologia e Inovação
+- **Arquivo:** `data/INDICADORES_CeT_PUB_2025.xlsx`
+- **Fonte oficial:** https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores
+- **Página em dados abertos:** https://www.gov.br/mcti/pt-br/acesso-a-informacao/dados-abertos/dados-abertos/paginas/indicadores-nacionais-de-ciencia-tecnologia-e-inovacao
+- **Responsável pela publicação:** Coordenação de Indicadores de Ciência e Tecnologia (COICT) — CGDI/DGIT/SEXEC/MCTI
+- **Periodicidade:** anual; a publicação 2025 reúne os dados publicados pelo MCTI até dezembro de 2025
+- **Data de acesso:** 21 de agosto de 2026
+- **Licença e termos de uso:** base pública de dados abertos do MCTI, aberta desde o primeiro Plano de Dados Abertos do Ministério (2016–2018), de livre utilização, consumo e cruzamento, com citação da fonte, no âmbito da Lei de Acesso à Informação (Lei nº 12.527/2011) e da Política de Dados Abertos do Poder Executivo Federal (Decreto nº 8.777/2016). Não foi localizada licença nomeada específica para esta base; nenhum selo de licença é declarado além dessas condições.
+- **Método de captura:** download do arquivo público em Excel a partir da página oficial. Sem API, paginação, scraping ou coleta recorrente — uma fotografia única da base. Os filtros do recorte são aplicados depois, no ETL; a conferência de integridade (abas, campos, períodos e faltantes) é feita no conhecimento da fonte.
 
-**Base:** Indicadores Nacionais de Ciência, Tecnologia e Inovação
+A base não contém dados pessoais. O arquivo `docs/referencias/MCTI/Leiame.txt` é o leiame oficial que a acompanha.
 
-**Arquivo:** `data/INDICADORES_CeT_PUB_2025.xlsx`
+**Por que uma única fonte:** os Indicadores do MCTI são a série oficial brasileira de dispêndio em C&T, com metodologia documentada e comparabilidade entre estados e ao longo do tempo — o que a pergunta exige. As fontes primárias dessa consolidação não são refeitas aqui (Balanços Gerais, levantamentos das secretarias, dados de receitas), pois isso perderia a padronização que permite comparar SC, PR, RS e Sul do mesmo jeito. Em verificação de 12 de dezembro de 2026, o SC Mais Inovação disponibilizava guias e números de atividade, sem relatório ou base aberta de dispêndio em C&T; por isso entra como contexto qualitativo, não como fonte quantitativa concorrente.
 
-**Fonte oficial:** https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores
-
-A base é pública, reúne indicadores e seus valores históricos, e não contém dados pessoais. O arquivo `docs/referencias/MCTI/Leiame.txt` é o leiame oficial que acompanha a base.
-
-Estruturas centrais identificadas no conhecimento da fonte:
+Estruturas centrais:
 
 | Estrutura | Conteúdo |
 | --- | --- |
 | `INDICADORES` | Catálogo de indicadores e metadados |
 | `INDICADORES_VALOR` | Valores anuais de cada indicador |
 
-A ligação entre as estruturas é a coluna `INDICADOR`. Estruturas auxiliares (`TABELA_UF`, `TABELA_UNIVERSIDADE`, `TABELAS` e `ESTUDO`) foram analisadas e não promovidas ao modelo principal, por não haver chave de ligação direta com a tabela fato que justificasse sua promoção a dimensões analíticas no recorte adotado.
+A ligação entre elas é a coluna `INDICADOR`. As estruturas auxiliares (`TABELA_UF`, `TABELA_UNIVERSIDADE`, `TABELAS` e `ESTUDO`) foram analisadas e não promovidas ao modelo principal, por não haver chave de ligação direta com a tabela fato que justificasse sua promoção a dimensões analíticas neste recorte.
 
 ---
 
 ## 🏗️ Modelagem
 
-A partir da estrutura da fonte, foi definido um **Star Schema simplificado**, adequado à pergunta de investigação.
-
-![Modelo decidido](imagens/Modelo_decidido.jpeg)
+Star Schema simplificado, adequado à pergunta de investigação:
 
 ```mermaid
 erDiagram
     DIM_INDICADOR ||--o{ FATO_INDICADORES_VALOR : "indicador"
     DIM_ANO ||--o{ FATO_INDICADORES_VALOR : "ano"
+    DIM_TERRITORIO ||--o{ FATO_INDICADORES_VALOR : "territorio"
 
     DIM_INDICADOR {
         TEXT INDICADOR PK
@@ -109,20 +145,27 @@ erDiagram
         INTEGER ANO PK
     }
 
+    DIM_TERRITORIO {
+        TEXT TERRITORIO PK
+        TEXT NOME_TERRITORIO
+        TEXT TIPO_TERRITORIO
+        TEXT REGIAO
+    }
+
     FATO_INDICADORES_VALOR {
         INTEGER ANO FK
         TEXT INDICADOR FK
+        TEXT TERRITORIO FK
         REAL VALOR
     }
 ```
 
-- **Tabela fato:** `FATO_INDICADORES_VALOR` — grão de um indicador em determinado ano; métrica `VALOR`; chave lógica `ANO + INDICADOR`.
-- **Dimensão indicador:** `DIM_INDICADOR` — atributos para contextualizar e interpretar cada indicador.
-- **Dimensão temporal:** `DIM_ANO` — organiza a evolução dos indicadores no tempo.
+- **Fato:** `FATO_INDICADORES_VALOR` — grão de um indicador em determinado ano, métrica `VALOR`, chave lógica `ANO + INDICADOR`. O território é determinado pelo indicador, por isso a chave continua única mesmo com `TERRITORIO` como FK.
+- **Dimensões:** `DIM_INDICADOR` (atributos de interpretação de cada indicador), `DIM_ANO` (evolução no tempo) e `DIM_TERRITORIO` (SC, PR, RS e Região Sul, derivada do código do indicador na transformação do ETL).
 
-O campo `VALOR` é numérico e sua interpretação depende de `TIPO_INDICADOR` (`Numero`, `Percentual`, `Valor_Corrente_BRL`, `Valor_Corrente_USD`, `Valor_Deflacionada_BRL`). Valores de tipos diferentes não são somados entre si.
+O campo `VALOR` é numérico e sua interpretação depende de `TIPO_INDICADOR` (`Numero`, `Percentual`, `Valor_Corrente_BRL`, `Valor_Corrente_USD`, `Valor_Deflacionada_BRL`). Valores de tipos diferentes não são somados entre si. A carga do XLSX para o SQLite é feita por `carga_sqlite.py`; as colunas do banco são em maiúsculas, como no diagrama.
 
-A carga do XLSX para o banco SQLite é feita pelo script `carga_sqlite.py`.
+**Onde está Santa Catarina no modelo?** Na fonte, a UF está codificada no próprio indicador, no padrão `..._REG_<região>_<UF>` (ex.: `DISP_EST_CT_REG_S_SC`). O ETL usa uma **lista explícita de 20 indicadores** — não um filtro por sufixo: 5 de Santa Catarina (C&T, P&D e ACTC em valor corrente, mais C&T e P&D em percentual das receitas totais) e os mesmos 5 para Paraná, Rio Grande do Sul e Região Sul. O catálogo tem oito indicadores catarinenses do grupo `Estadual`, com série de 2000 a 2023; os três restantes (orçamento executado em P&D, pós-graduação e UDESC) ficam como complemento, fora do núcleo. Os percentuais das receitas de PR, RS e Sul foram conferidos e têm série completa no mesmo período.
 
 ---
 
@@ -130,80 +173,93 @@ A carga do XLSX para o banco SQLite é feita pelo script `carga_sqlite.py`.
 
 **Fonte → conhecimento da base → arquitetura → modelagem → SQL → análise exploratória → tratamento → visualização → insights**
 
-Princípio orientador:
+Princípio orientador: **pergunta → dado → estrutura → consulta → análise → evidência → interpretação**.
 
-**pergunta → dado → estrutura → consulta → análise → evidência → interpretação**
-
-As consultas SQL são utilizadas para relacionar as estruturas do modelo, aplicar o recorte analítico, organizar a série temporal, realizar agregações, investigar variações e produzir evidências relacionadas à pergunta.
-
-O tratamento é realizado a partir dos resultados da análise exploratória, com transformações documentadas para preservar a rastreabilidade. A fonte original não é alterada.
-
-A contextualização de campo entra após os resultados quantitativos:
-
-**resultado quantitativo → contexto de campo → insight**
+As consultas SQL relacionam as estruturas do modelo, aplicam o recorte, organizam a série temporal, agregam e investigam variações. O tratamento parte da análise exploratória, com transformações documentadas e sem alterar a fonte original. A contextualização de campo entra depois dos resultados quantitativos: **resultado quantitativo → contexto de campo → insight**.
 
 ---
 
 ## 📊 Análise
 
-A análise exploratória considera:
-
-- quantidade de registros e de indicadores;
-- período disponível;
-- valores ausentes e duplicidades;
-- estatísticas descritivas;
-- distribuição dos valores;
-- comportamento temporal;
-- variações relevantes;
-- possíveis valores atípicos.
+A análise exploratória considera quantidade de registros e de indicadores, período disponível, valores ausentes e duplicidades, estatísticas descritivas, distribuição dos valores, comportamento temporal, variações relevantes e possíveis valores atípicos.
 
 <!-- Em construção: notebooks de EDA e visualização. -->
 
 ---
 
-## 🖥️ Painéis
+## 🖥️ Aplicações de BI
 
-As duas frentes de BI respondem à mesma pergunta, a partir da mesma base tratada:
+As duas frentes respondem à mesma pergunta, a partir da mesma base tratada, com funções distintas: o Streamlit como experiência de exploração da investigação e o Looker Studio como síntese visual dos achados.
 
 - **Streamlit:** <!-- link da aplicação publicada -->
 - **Looker Studio:** <!-- link do painel -->
 
-<!-- Em construção: comparação entre as ferramentas. -->
+<!-- Em construção: resumo das funcionalidades e instruções de navegação de cada painel. -->
 
 ---
 
 ## 📈 Resultados
 
-<!-- Em construção: resultados com números e evidências, discussão e conclusão. -->
+<!-- Em construção: achados com números, gráficos ou tabelas, indicando a evidência que sustenta cada afirmação e como respondem à pergunta do projeto. Evitar frases genéricas sem evidência indicada. -->
 
 ---
 
-## ⚠️ Limitações
+## 💬 Discussão e conclusão
+
+<!-- Em construção: interpretação dos resultados, limites do que pode ser inferido e perguntas que ficam para o futuro. Diferenciar observação, hipótese e recomendação. -->
+
+---
+
+## 🏢 Aplicação profissional
+
+<!-- Em construção: como o pipeline poderia ser usado em ambiente corporativo/profissional — atualização anual da base, qualidade, segurança, privacidade, governança e manutenção. -->
+
+---
+
+## ⚖️ Comparação entre as ferramentas
+
+<!-- Em construção: Streamlit × Looker Studio — esforço, flexibilidade, curva de aprendizado, custo/licenciamento, versionamento/reprodutibilidade/manutenção, governança/segurança/compartilhamento e quando escolher cada uma. -->
+
+---
+
+## ⚠️ Limitações e melhorias futuras
 
 - A análise é descritiva e não estabelece causalidade.
+- A série termina em 2023, embora a publicação da base seja de 2025. Há um desencontro de calendário com o contexto: o SC Mais Inovação foi lançado em 2024 e o SCTEC em dezembro de 2025, com turmas a partir de 2026 — nenhum gasto desses programas aparece nos dados. O projeto lê a trajetória que os antecede: a linha de base para leituras futuras da série, sem avaliar efeitos ou impacto dos programas.
+- Os valores monetários são correntes (nominais); a evolução é lida pelo percentual das receitas totais, e os valores em R$ servem à composição e à comparação no mesmo ano.
+- Comparar estados em valores absolutos seria injusto pelo tamanho diferente de cada um; a posição relativa usa o percentual das receitas totais.
+- Dispêndio em C&T não é investimento em educação: o ensino básico e médio da rede estadual é despesa da função orçamentária Educação e fica fora desta régua. O levantamento do MCTI capta secretarias de C&T, fundações de amparo à pesquisa, institutos de pesquisa, universidades estaduais e projetos da função Ciência e Tecnologia; o ensino superior entra pela parcela de pesquisa e pós-graduação.
 - A interpretação de cada valor depende do tipo do indicador; valores correntes e deflacionados não são diretamente comparáveis sem tratamento.
 - O contexto de campo é qualitativo e não substitui a evidência da série histórica.
-- <!-- Completar com as limitações observadas na análise. -->
+- <!-- Completar com lacunas de dados, possíveis vieses e limitações observadas na análise. -->
+
+**Melhorias futuras:** <!-- melhorias técnicas e análises futuras. --> Uma delas já está desenhada: quando a série do MCTI avançar para além de 2023, cruzar o dispêndio com o movimento das políticas públicas que hoje são apenas contexto — SC Mais Inovação, SCTEC e os centros de inovação nas microrregiões. É “subir o drone e observar o movimento”: sair da série isolada e enxergar o ecossistema inteiro, com o financiamento de um lado e a articulação territorial do outro, sem inferir causalidade entre eles.
 
 ---
 
 ## 🛠️ Tecnologias e ferramentas
 
-### Análise e desenvolvimento
+| Ferramenta | Função no projeto |
+| --- | --- |
+| Python | ETL, análise e aplicação |
+| Pandas | Leitura, tratamento e exploração dos dados |
+| SQL | Consultas ao modelo dimensional |
+| SQLite | Banco local do modelo dimensional |
+| Beekeeper Studio | Inspeção do banco SQLite |
+| Seaborn | Visualizações da EDA |
+| Plotly | Gráficos interativos da aplicação Streamlit |
+| Streamlit | Aplicação de BI publicada (exploração da investigação) |
+| Looker Studio | Painel em ferramenta proprietária (síntese visual dos achados) |
+| Git / GitHub | Versionamento e publicação do repositório |
+| VS Code | Ambiente de desenvolvimento do projeto |
 
-- Python
-- Pandas
-- SQL
-- SQLite
-- Beekeeper Studio
-- Seaborn
-- Streamlit
-- Looker Studio
-- Git / GitHub
+A ferramenta proprietária escolhida é o Looker Studio: gratuita, integrada ao ecossistema Google e adequada a painéis de síntese compartilháveis por link.
 
-### IA generativa
+Documentação oficial: [Python](https://docs.python.org/pt-br/3/) · [Pandas](https://pandas.pydata.org/docs/) · [SQLite](https://www.sqlite.org/docs.html) · [Seaborn](https://seaborn.pydata.org/) · [Streamlit](https://docs.streamlit.io/) · [Looker Studio](https://support.google.com/looker-studio)
 
-<!-- Registrar o apoio de IA generativa ao desenvolvimento, como no projeto do Módulo 1. -->
+### Declaração de uso de IA generativa
+
+O desenvolvimento contou com apoio de IA generativa — ChatGPT, Muse e Claude, até o momento — na organização do repositório, adequação de conformidade com o edital, documentação e apoio à análise. As decisões analíticas, a escolha do tema, a revisão analítica e a interpretação dos resultados são da autora.
 
 ---
 
@@ -218,10 +274,18 @@ As duas frentes de BI respondem à mesma pergunta, a partir da mesma base tratad
 │       └── MCTI/
 │           └── Leiame.txt
 ├── imagens/
-│   ├── Fluxo_da_analise.jpeg
-│   └── Modelo_decidido.jpeg
+│   └── Fluxo_da_analise.jpeg
+├── notebooks/
+│   ├── 01_conhecer_dados.ipynb
+│   ├── 02_eda.ipynb
+│   └── 03_visualizacoes.ipynb
+├── src/
+│   ├── extract.py
+│   ├── transform.py
+│   └── analysis.py
 ├── .gitignore
 ├── carga_sqlite.py
+├── requirements.txt
 └── README.md
 ```
 
@@ -229,51 +293,76 @@ As duas frentes de BI respondem à mesma pergunta, a partir da mesma base tratad
 
 ## ▶️ Como executar
 
-### Pré-requisitos
-
-- Python 3.x
-- Git
-
-### Ambiente virtual
+Pré-requisitos: Python 3.x e Git.
 
 ```bash
 python -m venv .venv
-```
-
-No Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-### Instalação
-
-```bash
-pip install pandas openpyxl
-```
-
-### Gerar o banco SQLite
-
-```bash
+.venv\Scripts\activate   # Windows
+pip install -r requirements.txt
 python carga_sqlite.py
 ```
 
-O script lê `data/INDICADORES_CeT_PUB_2025.xlsx` e gera o banco SQLite em `data/`, com as tabelas `DIM_INDICADOR`, `DIM_ANO` e `FATO_INDICADORES_VALOR`. O banco é regenerável e não é versionado.
+O script lê `data/INDICADORES_CeT_PUB_2025.xlsx` e gera o banco SQLite em `data/`, com `DIM_INDICADOR`, `DIM_ANO` e `FATO_INDICADORES_VALOR`. A `DIM_TERRITORIO` é derivada na transformação (`src/transform.py`), não na carga. O banco é regenerável e não é versionado.
 
 ---
 
 ## 🌿 Versionamento
 
-O projeto é desenvolvido com commits pequenos e mensagens objetivas, separados por etapa. A história do repositório registra a origem da estruturação no Módulo 1, a pausa e a retomada como projeto final do Módulo 2.
+Commits pequenos e mensagens objetivas, separados por etapa. A história do repositório registra a origem no Módulo 1, a pausa e a retomada como projeto final do Módulo 2.
+
+**Branches:** `develop` é a branch de trabalho; cada etapa nasce numa branch própria (`feature/conhecer-dados`, `feature/etl`, `feature/eda`, `feature/streamlit`, `feature/looker`) e é integrada à `develop` ao fechar; `main` é a branch estável de entrega, atualizada a partir da `develop` nos marcos do projeto.
 
 ---
 
-## 🎥 Vídeo
+## 📖 Glossário
 
-<!-- Link do vídeo explicativo de até 3 minutos. -->
+| Sigla | Significado |
+| --- | --- |
+| **C&T** | Ciência e Tecnologia — o total medido neste projeto: P&D + ACTC |
+| **P&D** | Pesquisa e Desenvolvimento — criar conhecimento novo ou aplicá-lo para criar algo novo |
+| **ACTC** | Atividades Científicas e Técnicas Correlatas — formação, divulgação, serviços técnicos e a infraestrutura que sustenta a pesquisa |
+| **CT&I** | Ciência, Tecnologia e Inovação — o campo mais amplo em que o tema se insere |
+| **PCRT** | Percentual em relação às receitas totais do estado — a medida de esforço usada na evolução e na comparação entre estados |
+| **MCTI** | Ministério da Ciência, Tecnologia e Inovação — fonte dos dados |
+| **COICT** | Coordenação de Indicadores de Ciência e Tecnologia do MCTI — responsável pela publicação da base |
+| **ETL** | Extract, Transform, Load — extração, transformação e carga dos dados |
+| **EDA** | Análise exploratória de dados |
+| **BI** | Business Intelligence — visualização e painéis de indicadores |
+| **UF** | Unidade da Federação |
+
+---
+
+## 🙏 Créditos e referências
+
+**Fonte e método**
+
+- **Fonte de dados:** MCTI, Indicadores Nacionais de Ciência, Tecnologia e Inovação — ver seção Dados.
+- **COICT, responsável pela publicação da base:** https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores
+- **O que o levantamento do MCTI capta:** notas metodológicas dos recursos aplicados pelos governos estaduais — https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores/paginas/recursos-aplicados/notas-metodologicas/recursos-aplicados-governos-estaduais-notas-metodologicas
+
+**Programas de contexto**
+
+- **SC Mais Inovação (21 microrregiões, agentes e centros de inovação):** SCTI — https://www.scti.sc.gov.br/ e Guia Executivo do DemandaSC, https://www.scmaisinovacao.scti.sc.gov.br/materiais/guia_demandasc.pdf
+- **SCTEC (programa estadual de qualificação profissional executado pelo SENAI/SC):** https://sctec.scti.sc.gov.br/
+- **Datas de lançamento:** SC Mais Inovação, outubro de 2024 — https://ciasc.sc.gov.br/sc-mais-inovacao-ciasc-prestigia-lancamento-do-programa-do-governo-do-estado-que-visa-ampliar-rede-de-centros-de-inovacao/ ; SCTEC, dezembro de 2025, turmas a partir de 2026 — https://fiesc.com.br/pt-br/imprensa/governo-do-estado-oferece-155-mil-vagas-gratuitas-em-cursos-de-tecnologia-e-ia
+- **Contexto institucional:** legislação estadual da SCTI; Plano Plurianual 2024–2027; IBID SC 2030.
+
+**Ferramentas**
+
+- **Bibliotecas e ferramentas:** ver seção Tecnologias e ferramentas.
+- <!-- Materiais consultados e contribuições externas, incluindo o apoio de IA generativa registrado acima. -->
+
+---
+
+## 🔗 Links de entrega
+
+- **Aplicação Streamlit:** <!-- link -->
+- **Painel Looker Studio:** <!-- link -->
+- **Vídeo explicativo (até 3 minutos):** <!-- link -->
+- **Postagem no LinkedIn:** <!-- link -->
 
 ---
 
 ## 📄 Licença
 
-<!-- Definir a licença do projeto e registrar a licença/termos da base do MCTI. -->
+Os dados são do MCTI, base pública de dados abertos de livre utilização com citação da fonte, conforme registrado na seção Dados. <!-- Definir a licença do código e dos textos deste projeto. -->
