@@ -44,7 +44,7 @@ O projeto percorre o caminho completo — conhecimento da fonte, modelagem dimen
 
 ## 🔎 Pergunta de investigação
 
-**Como se comportou, entre 2000 e 2023, o dispêndio estadual de Santa Catarina em Ciência e Tecnologia, e como ele se compara ao de Paraná, Rio Grande do Sul e da Região Sul?**
+**Como se comportou, entre 2000 e 2023, o dispêndio estadual de Santa Catarina em Ciência e Tecnologia, e como ele se compara ao dos estados do Paraná e do Rio Grande do Sul e em relação à Região Sul como um todo?**
 
 P&D é pesquisa e desenvolvimento; ACTC, atividades científicas e técnicas correlatas. Na base do MCTI, o dispêndio em C&T se divide nesses dois componentes.
 
@@ -55,13 +55,13 @@ P&D é pesquisa e desenvolvimento; ACTC, atividades científicas e técnicas cor
 1. **Evolução** — Qual foi a trajetória do dispêndio entre 2000 e 2023, e em quais anos houve viradas, acelerações ou retrações?
 2. **Composição** — Como o dispêndio se divide entre P&D e ACTC ao longo do tempo?
 3. **Peso nas receitas** — Qual foi o peso do dispêndio em C&T e em P&D nas receitas totais do estado?
-4. **Posição relativa** — Como Santa Catarina se posiciona frente a Paraná, Rio Grande do Sul e à Região Sul?
+4. **Posição relativa** — Como Santa Catarina se posiciona frente aos estados do Paraná e do Rio Grande do Sul e em relação à Região Sul como um todo? O quadro se fecha com o Brasil — total dos governos estaduais — como referência nacional, para Santa Catarina não ficar voando num território não específico.
 
 Os valores monetários da base são correntes (nominais): em 24 anos, misturam esforço real com inflação. Por isso, a medida principal da evolução é o **percentual em relação às receitas totais**; os valores em R$ servem à composição P&D × ACTC e a comparações dentro do mesmo ano. Deflacionar com índice externo é possibilidade futura, que exigiria documentar uma segunda fonte.
 
 **Recorte analítico:**
 
-- **UF:** Santa Catarina, com Paraná, Rio Grande do Sul e Região Sul como referências
+- **UF:** Santa Catarina, com os estados do Paraná e do Rio Grande do Sul ao lado, a Região Sul como um todo em volta e o Brasil — total dos governos estaduais — como quadro de fechamento
 - **Tema:** dispêndio estadual em C&T, dividido em P&D e ACTC
 - **Período:** 2000 a 2023 — a série termina em 2023, embora a publicação da base seja de 2025
 - **Granularidade:** um indicador em determinado ano
@@ -107,7 +107,7 @@ Essas informações entram como **contexto qualitativo para a interpretação**,
 
 A base não contém dados pessoais. O arquivo `docs/referencias/MCTI/Leiame.txt` é o leiame oficial que a acompanha.
 
-**Por que uma única fonte:** os Indicadores do MCTI são a série oficial brasileira de dispêndio em C&T, com metodologia documentada e comparabilidade entre estados e ao longo do tempo — o que a pergunta exige. As fontes primárias dessa consolidação não são refeitas aqui (Balanços Gerais, levantamentos das secretarias, dados de receitas), pois isso perderia a padronização que permite comparar SC, PR, RS e Sul do mesmo jeito. Em verificação de 12 de dezembro de 2026, o SC Mais Inovação disponibilizava guias e números de atividade, sem relatório ou base aberta de dispêndio em C&T; por isso entra como contexto qualitativo, não como fonte quantitativa concorrente.
+**Por que uma única fonte:** os Indicadores do MCTI são a série oficial brasileira de dispêndio em C&T, com metodologia documentada e comparabilidade entre estados e ao longo do tempo — o que a pergunta exige. As fontes primárias dessa consolidação não são refeitas aqui (Balanços Gerais, levantamentos das secretarias, dados de receitas), pois isso perderia a padronização que permite comparar SC, PR, RS, Sul e o total dos governos estaduais do mesmo jeito. Em verificação de 12 de dezembro de 2026, o SC Mais Inovação disponibilizava guias e números de atividade, sem relatório ou base aberta de dispêndio em C&T; por isso entra como contexto qualitativo, não como fonte quantitativa concorrente.
 
 Estruturas centrais:
 
@@ -161,11 +161,11 @@ erDiagram
 ```
 
 - **Fato:** `FATO_INDICADORES_VALOR` — grão de um indicador em determinado ano, métrica `VALOR`, chave lógica `ANO + INDICADOR`. O território é determinado pelo indicador, por isso a chave continua única mesmo com `TERRITORIO` como FK.
-- **Dimensões:** `DIM_INDICADOR` (atributos de interpretação de cada indicador), `DIM_ANO` (evolução no tempo) e `DIM_TERRITORIO` (SC, PR, RS e Região Sul, derivada do código do indicador na transformação do ETL).
+- **Dimensões:** `DIM_INDICADOR` (atributos de interpretação de cada indicador), `DIM_ANO` (evolução no tempo) e `DIM_TERRITORIO` (SC, PR e RS como estados, Região Sul como agregado regional e Brasil — total dos governos estaduais — como total estadual, com o nível declarado em `TIPO_TERRITORIO` e derivada do código do indicador na transformação do ETL).
 
 O campo `VALOR` é numérico e sua interpretação depende de `TIPO_INDICADOR` (`Numero`, `Percentual`, `Valor_Corrente_BRL`, `Valor_Corrente_USD`, `Valor_Deflacionada_BRL`). Valores de tipos diferentes não são somados entre si. A carga do XLSX para o SQLite é feita por `carga_sqlite.py`; as colunas do banco são em maiúsculas, como no diagrama.
 
-**Onde está Santa Catarina no modelo?** Na fonte, a UF está codificada no próprio indicador, no padrão `..._REG_<região>_<UF>` (ex.: `DISP_EST_CT_REG_S_SC`). O ETL usa uma **lista explícita de 20 indicadores** — não um filtro por sufixo: 5 de Santa Catarina (C&T, P&D e ACTC em valor corrente, mais C&T e P&D em percentual das receitas totais) e os mesmos 5 para Paraná, Rio Grande do Sul e Região Sul. O catálogo tem oito indicadores catarinenses do grupo `Estadual`, com série de 2000 a 2023; os três restantes (orçamento executado em P&D, pós-graduação e UDESC) ficam como complemento, fora do núcleo. Os percentuais das receitas de PR, RS e Sul foram conferidos e têm série completa no mesmo período.
+**Onde está Santa Catarina no modelo?** Na fonte, a UF está codificada no próprio indicador, no padrão `..._REG_<região>_<UF>` (ex.: `DISP_EST_CT_REG_S_SC`). O ETL usa uma **lista explícita de 25 indicadores** — não um filtro por sufixo: 5 de Santa Catarina (C&T, P&D e ACTC em valor corrente, mais C&T e P&D em percentual das receitas totais) e os mesmos 5 para Paraná, Rio Grande do Sul, Região Sul e Brasil — total dos governos estaduais. O Brasil entra como quadro de fechamento, no mesmo conceito estadual dos demais territórios: soma dos governos estaduais a partir dos Balanços Gerais, sem dispêndio federal ou empresarial. Na inspeção da base, os 25 códigos foram conferidos no catálogo e na tabela de valores: série completa de 2000 a 2023, 600 registros, sem faltantes e sem duplicados. A nomenclatura da fonte tem duas particularidades registradas: a Região Sul usa o sufixo `_REG_S` e o percentual das receitas do total estadual usa `_TOT_PCRT`. O catálogo tem oito indicadores catarinenses do grupo `Estadual`, com série de 2000 a 2023; os três restantes (orçamento executado em P&D, pós-graduação e UDESC) ficam como complemento, fora do núcleo.
 
 ---
 
