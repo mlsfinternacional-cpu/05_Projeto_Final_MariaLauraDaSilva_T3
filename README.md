@@ -182,9 +182,27 @@ As consultas SQL relacionam as estruturas do modelo, aplicam o recorte, organiza
 
 ## 📊 Análise
 
-A análise exploratória considera quantidade de registros e de indicadores, período disponível, valores ausentes e duplicidades, estatísticas descritivas, distribuição dos valores, comportamento temporal, variações relevantes e possíveis valores atípicos.
+O conhecimento da base está no notebook [`notebooks/01_conhecer_dados.ipynb`](notebooks/01_conhecer_dados.ipynb) e a análise exploratória no [`notebooks/02_eda.ipynb`](notebooks/02_eda.ipynb), organizado em um bloco por subpergunta, com pergunta, código, gráfico e leitura.
 
-<!-- Em construção: notebooks de EDA e visualização. -->
+A análise exploratória contempla:
+
+- estrutura e dimensões das tabelas do MCTI;
+- tipos das variáveis e primeiro contato com os registros;
+- valores ausentes e duplicidades;
+- conferência dos 25 indicadores do escopo e da série completa;
+- comportamento temporal e variações relevantes;
+- composição entre P&D e ACTC;
+- peso do dispêndio nas receitas totais;
+- posição relativa entre estados, Região Sul e total dos governos estaduais.
+
+### Visualizações
+
+Foram produzidas visualizações da:
+
+- evolução do dispêndio de Santa Catarina em C&T;
+- composição entre P&D e ACTC, testada em área empilhada e em linhas, com as linhas mantidas por legibilidade;
+- trajetória do percentual das receitas totais;
+- comparação do peso nas receitas entre os territórios.
 
 ---
 
@@ -201,12 +219,49 @@ As duas frentes respondem à mesma pergunta, a partir da mesma base tratada, com
 
 ## 📈 Resultados
 
-Resultados preliminares da análise exploratória, registrados conforme a EDA avança para não se perderem no caminho. A evidência de cada achado está no notebook `notebooks/02_eda.ipynb`, organizado em um bloco por subpergunta, com pergunta, código, gráfico e leitura.
+Resultados preliminares da análise exploratória, registrados conforme a EDA avança para não se perderem no caminho. A evidência de cada achado está no notebook `notebooks/02_eda.ipynb`.
 
-1. **Evolução** — O dispêndio estadual de Santa Catarina em C&T saiu de R$ 5,6 milhões correntes em 2000 para R$ 904,8 milhões em 2023. A trajetória tem três tempos: valores baixos e oscilantes até 2007, salto em 2008, de R$ 83,3 milhões para R$ 278,0 milhões, e crescimento quase contínuo depois, com retrações em 2016 e patamar entre 2017 e 2020, antes da aceleração final.
-2. **Composição** — A divisão entre P&D e ACTC oscila muito nos primeiros anos, quando a base é pequena: P&D varia de 90,1% do total em 2001 a 31,1% em 2004. Depois de 2008, a divisão se acomoda perto do meio a meio por vários anos. A partir de 2017, a participação de P&D cresce de forma contínua e chega a 68,2% em 2023, contra 39,3% em 2000. A composição foi testada em gráfico de área empilhada e em linhas; as linhas foram mantidas por legibilidade.
-3. **Peso nas receitas** — O percentual das receitas totais saiu de 0,10% em 2000, saltou para 2,41% em 2008 e atingiu o máximo da série em 2009, com 2,63%. Depois recuou de forma quase contínua até 1,32% em 2022, com leve recuperação para 1,53% em 2023. Em reais correntes o dispêndio cresce quase sem parar; em peso orçamentário, o esforço relativo foi maior no fim dos anos 2000.
-4. **Posição relativa** — Pelo percentual das receitas totais, o Paraná sustenta o maior peso em C&T durante quase toda a série e o Rio Grande do Sul permanece bem abaixo dos demais. Santa Catarina começa no menor patamar, salta em 2008, ultrapassa a Região Sul como um todo e termina o período acima da região, mas abaixo do Paraná e do Brasil — total dos governos estaduais. Na média de 2000 a 2023, o peso foi de 1,86% no total dos governos estaduais, 1,49% em Santa Catarina, 1,40% na Região Sul e 0,60% no Rio Grande do Sul. O salto de 2008 aparece só em Santa Catarina: os demais territórios não apresentam quebra naquele ano, o que aponta para um fenômeno estadual, a investigar em contexto, sem inferir causalidade.
+### Santa Catarina em marcos da série
+
+| Ano | C&T (R$ milhões correntes) | P&D | ACTC | P&D no total | C&T nas receitas totais |
+|---|---:|---:|---:|---:|---:|
+| 2000 | 5,6 | — | — | 39,3% | 0,10% |
+| 2007 | 83,3 | — | 17,9 | 79,6% | — |
+| 2008 | 278,0 | — | 181,9 | 34,6% | 2,41% |
+| 2009 | — | — | — | — | **2,63%**, máximo da série |
+| 2022 | — | — | — | — | 1,32% |
+| 2023 | **904,8** | 617,2 | 287,6 | **68,2%** | 1,53% |
+
+> Os valores em reais são correntes. A leitura no tempo usa o percentual das receitas totais; os valores em R$ servem à composição e à comparação no mesmo ano.
+
+### Evolução
+
+O dispêndio estadual de Santa Catarina em C&T saiu de R$ 5,6 milhões correntes em 2000 para R$ 904,8 milhões em 2023. A trajetória tem três tempos: valores baixos e oscilantes até 2007, salto em 2008, de R$ 83,3 milhões para R$ 278,0 milhões, e crescimento quase contínuo depois, com retrações em 2016 e patamar entre 2017 e 2020, antes da aceleração final.
+
+### Composição
+
+A divisão entre P&D e ACTC oscila muito nos primeiros anos, quando a base é pequena: P&D varia de 90,1% do total em 2001 a 31,1% em 2004. Depois de 2008, a divisão se acomoda perto do meio a meio por vários anos. A partir de 2017, a participação de P&D cresce de forma contínua e chega a 68,2% em 2023, contra 39,3% em 2000.
+
+### Peso nas receitas
+
+O percentual das receitas totais saiu de 0,10% em 2000, saltou para 2,41% em 2008 e atingiu o máximo da série em 2009, com 2,63%. Depois recuou de forma quase contínua até 1,32% em 2022, com leve recuperação para 1,53% em 2023.
+
+### Posição relativa
+
+| Território | Peso médio de C&T nas receitas, 2000–2023 |
+|---|---:|
+| Brasil — total dos governos estaduais | 1,86% |
+| Santa Catarina | 1,49% |
+| Região Sul como um todo | 1,40% |
+| Rio Grande do Sul | 0,60% |
+
+Pelo percentual das receitas totais, o Paraná sustenta o maior peso em C&T durante quase toda a série e o Rio Grande do Sul permanece bem abaixo dos demais. Santa Catarina começa no menor patamar, salta em 2008, ultrapassa a Região Sul como um todo e termina o período acima da região, mas abaixo do Paraná e do Brasil — total dos governos estaduais. O salto de 2008 aparece só em Santa Catarina: os demais territórios não apresentam quebra naquele ano, o que aponta para um fenômeno estadual, a investigar em contexto, sem inferir causalidade.
+
+### Insight
+
+O valor em reais, isoladamente, não explica o esforço do estado em ciência e tecnologia.
+
+Em reais correntes, o dispêndio cresce quase sem parar e o discurso se confirma sozinho. No peso nas receitas, a história aparece: o esforço relativo foi maior no fim dos anos 2000 do que em 2023. Diante de um número absoluto, as perguntas são de quanto, comparado com quando e comparado com quem.
 
 ---
 
