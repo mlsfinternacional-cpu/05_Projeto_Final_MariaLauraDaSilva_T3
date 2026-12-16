@@ -276,6 +276,8 @@ Resultados preliminares da análise exploratória, registrados a partir da anál
 
 O dispêndio estadual de Santa Catarina em C&T saiu de R$ 5,6 milhões correntes em 2000 para R$ 904,8 milhões em 2023. A trajetória tem três tempos: valores baixos e oscilantes até 2007, salto em 2008, de R$ 83,3 milhões para R$ 278,0 milhões, e crescimento quase contínuo depois, com retrações em 2016 e patamar entre 2017 e 2020, antes da aceleração final.
 
+![Evolução do dispêndio estadual de Santa Catarina em C&T em valores correntes, 2000 a 2023](imagens/evolucao-dispendio.png)
+
 ### Composição
 
 A divisão entre P&D e ACTC oscila muito nos primeiros anos, quando a base é pequena: P&D varia de 90,1% do total em 2001 a 31,1% em 2004. Depois de 2008, a divisão se acomoda perto do meio a meio por vários anos. A partir de 2017, a participação de P&D cresce de forma contínua e chega a 68,2% em 2023, contra 39,3% em 2000. Em valores correntes, o ACTC recuou de R$ 356,3 milhões em 2014 para R$ 287,6 milhões em 2023, enquanto o P&D avançou de R$ 236,9 milhões para R$ 617,2 milhões no mesmo intervalo. De 2019 a 2023, 88,7% do aumento do dispêndio total correspondeu ao P&D; de 2022 para 2023, 99,4%. A soma de P&D e ACTC difere do total em até R$ 100 mil em alguns anos, diferença compatível com o arredondamento da fonte e registrada na verificação do ETL.
