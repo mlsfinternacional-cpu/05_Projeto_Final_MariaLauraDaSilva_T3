@@ -280,9 +280,13 @@ O dispêndio estadual de Santa Catarina em C&T saiu de R$ 5,6 milhões correntes
 
 A divisão entre P&D e ACTC oscila muito nos primeiros anos, quando a base é pequena: P&D varia de 90,1% do total em 2001 a 31,1% em 2004. Depois de 2008, a divisão se acomoda perto do meio a meio por vários anos. A partir de 2017, a participação de P&D cresce de forma contínua e chega a 68,2% em 2023, contra 39,3% em 2000. Em valores correntes, o ACTC recuou de R$ 356,3 milhões em 2014 para R$ 287,6 milhões em 2023, enquanto o P&D avançou de R$ 236,9 milhões para R$ 617,2 milhões no mesmo intervalo. De 2019 a 2023, 88,7% do aumento do dispêndio total correspondeu ao P&D; de 2022 para 2023, 99,4%. A soma de P&D e ACTC difere do total em até R$ 100 mil em alguns anos, diferença compatível com o arredondamento da fonte e registrada na verificação do ETL.
 
+![Composição do dispêndio de Santa Catarina entre P&D e ACTC, 2000 a 2023](imagens/composicao-pd-actc.png)
+
 ### Peso nas receitas
 
 O percentual das receitas totais saiu de 0,10% em 2000, saltou para 2,41% em 2008 e atingiu o máximo da série em 2009, com 2,63%. Depois recuou até 1,32% em 2022, com recuperação para 1,53% em 2023. A leitura desse recuo exige cautela: entre 2012 e 2013, o dispêndio cresceu 13,8% em valores correntes, enquanto a receita total implícita no percentual cresceu 53,6%, o que sugere possível mudança de cobertura ou de definição da receita total na fonte. A mesma receita implícita também salta em 2013 nos demais territórios, 31,5% na Região Sul, 29,6% no Paraná, 23,0% no Rio Grande do Sul e 22,4% no total dos governos estaduais, bem acima da mediana anual de cada um, em torno de 10% ao ano. Em Santa Catarina, a alta chega a aproximadamente 5,6 vezes sua mediana de 9,5%, o que reforça a hipótese de alteração na série da fonte, embora não permita identificar sua causa. O percentual pode recuar porque a receita cresce mais que o gasto, e não porque o gasto é cortado.
+
+![Peso do dispêndio em C&T e P&D nas receitas totais de Santa Catarina, 2000 a 2023](imagens/peso-nas-receitas.png)
 
 ### Posição relativa
 
@@ -297,6 +301,8 @@ O percentual das receitas totais saiu de 0,10% em 2000, saltou para 2,41% em 200
 Na média de 2008 a 2023, período posterior ao salto catarinense, o peso foi de 2,35% no Paraná, 1,94% no total dos governos estaduais, 1,93% em Santa Catarina, 1,50% na Região Sul e 0,63% no Rio Grande do Sul.
 
 Pelo percentual das receitas totais, o Paraná sustenta o maior peso em C&T durante quase toda a série e o Rio Grande do Sul permanece bem abaixo dos demais. Santa Catarina começa no menor patamar, salta em 2008, ultrapassa a Região Sul como um todo e permanece acima da região de 2008 a 2021, empata em 2022 e fica abaixo em 2023, quando ocupa a quarta posição entre os cinco territórios comparados, acima apenas do Rio Grande do Sul. O salto de 2008 aparece só em Santa Catarina: os demais territórios não apresentam quebra naquele ano, o que aponta para um fenômeno estadual, a investigar em contexto, sem inferir causalidade.
+
+![Peso do dispêndio em C&T nas receitas de Santa Catarina, Paraná, Rio Grande do Sul, Região Sul e total dos governos estaduais, 2000 a 2023](imagens/posicao-relativa.png)
 
 ### Insight
 
