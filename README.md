@@ -229,7 +229,7 @@ O desenvolvimento contou com apoio de IA generativa — ChatGPT, Muse e Claude, 
 
 
 
-O conhecimento da base está no notebook [`notebooks/01_conhecer_dados.ipynb`](notebooks/01_conhecer_dados.ipynb) e a análise exploratória no [`notebooks/02_eda.ipynb`](notebooks/02_eda.ipynb), organizado em um bloco por subpergunta, com pergunta, código, gráfico e leitura.
+O conhecimento da base está no notebook [`notebooks/01_conhecer_dados.ipynb`](notebooks/01_conhecer_dados.ipynb) e a análise exploratória no [`notebooks/02_eda.ipynb`](notebooks/02_eda.ipynb), organizado em um bloco por subpergunta, com pergunta, código, gráfico e leitura. As consultas SQL que respondem às mesmas subperguntas sobre o modelo dimensional estão em [`sql/consultas.sql`](sql/consultas.sql).
 
 A análise exploratória contempla:
 
@@ -244,7 +244,7 @@ A análise exploratória contempla:
 
 ### Visualizações
 
-**Escolhas de visualização.** Os gráficos seguem uma paleta única, em tons de roxo, que identifica o projeto. Como tons próximos são difíceis de distinguir, a leitura não depende apenas da cor: as séries se diferenciam também pelo estilo do traço (contínuo ou tracejado) e por rótulos diretos nas linhas, e as ressalvas da análise (valores correntes, base pequena, possível mudança na receita da fonte) aparecem no próprio gráfico. Todos trazem título descritivo, eixos com unidade, fonte e eixo vertical iniciando em zero. Na comparação entre territórios, Santa Catarina é a única série em roxo, e os demais territórios aparecem em cinza, para levar o olhar ao estado analisado.
+**Escolhas de visualização.** A linguagem visual foi concebida para manter unidade entre os gráficos e favorecer a identificação dos padrões relevantes em cada dimensão da análise. A diferenciação das séries combina recursos cromáticos, estilos de traço e identificação direta, evitando que a interpretação dependa exclusivamente da percepção das cores. Títulos descritivos, unidades de medida, fontes e referências temporais contextualizam cada representação. Ressalvas que afetam a interpretação dos resultados, como valores correntes, períodos de base reduzida e possíveis alterações na composição da receita da fonte, são incorporadas aos próprios gráficos. Nas comparações territoriais, a hierarquia visual destaca Santa Catarina, preservando os demais territórios como referência comparativa.
 
 ---
 
@@ -258,11 +258,11 @@ Resultados preliminares da análise exploratória, registrados a partir da anál
 
 | Ano | C&T (R$ milhões correntes) | P&D | ACTC | P&D no total | C&T nas receitas totais |
 |---|---:|---:|---:|---:|---:|
-| 2000 | 5,6 | — | — | 39,3% | 0,10% |
-| 2007 | 83,3 | — | 17,9 | 79,6% | — |
-| 2008 | 278,0 | — | 181,9 | 34,6% | 2,41% |
-| 2009 | — | — | — | — | **2,63%**, máximo da série |
-| 2022 | — | — | — | — | 1,32% |
+| 2000 | 5,6 | 2,2 | 3,4 | 39,3% | 0,10% |
+| 2007 | 83,3 | 65,5 | 17,9 | 78,6% | 0,90% |
+| 2008 | 278,0 | 96,1 | 181,9 | 34,6% | 2,41% |
+| 2009 | 302,4 | 138,8 | 163,6 | 45,9% | **2,63%**, máximo da série |
+| 2022 | 780,9 | 494,1 | 286,8 | 63,3% | 1,32% |
 | 2023 | **904,8** | 617,2 | 287,6 | **68,2%** | 1,53% |
 
 > Os valores em reais são correntes. A leitura no tempo usa o percentual das receitas totais; os valores em R$ servem à composição e à comparação no mesmo ano.
@@ -275,7 +275,7 @@ O dispêndio estadual de Santa Catarina em C&T saiu de R$ 5,6 milhões correntes
 
 ### Composição
 
-A divisão entre P&D e ACTC oscila muito nos primeiros anos, quando a base é pequena: P&D varia de 90,1% do total em 2001 a 31,1% em 2004. Depois de 2008, a divisão se acomoda perto do meio a meio por vários anos. A partir de 2017, a participação de P&D cresce de forma contínua e chega a 68,2% em 2023, contra 39,3% em 2000. Em valores correntes, o ACTC recuou de R$ 356,3 milhões em 2014 para R$ 287,6 milhões em 2023, enquanto o P&D avançou de R$ 236,9 milhões para R$ 617,2 milhões no mesmo intervalo. De 2019 a 2023, 88,7% do aumento do dispêndio total correspondeu ao P&D; de 2022 para 2023, 99,4%. A soma de P&D e ACTC difere do total em até R$ 100 mil em alguns anos, diferença compatível com o arredondamento da fonte e registrada na verificação do ETL.
+A divisão entre P&D e ACTC oscila muito nos primeiros anos, quando a base é pequena: P&D varia de 90,1% do total em 2001 a 31,1% em 2004. Depois de 2008, a divisão se acomoda perto do meio a meio por vários anos. A partir de 2017, a participação de P&D cresce, com um salto em 2018, e chega a 68,2% em 2023, contra 39,3% em 2000. Em valores correntes, o ACTC recuou de R$ 356,3 milhões em 2014 para R$ 287,6 milhões em 2023, enquanto o P&D avançou de R$ 236,9 milhões para R$ 617,2 milhões no mesmo intervalo. De 2019 a 2023, 88,7% do aumento do dispêndio total correspondeu ao P&D; de 2022 para 2023, 99,4%. A soma de P&D e ACTC difere do total em até R$ 100 mil em alguns anos, diferença compatível com o arredondamento da fonte e registrada na verificação do ETL.
 
 ![Composição do dispêndio de Santa Catarina entre P&D e ACTC, 2000 a 2023](imagens/composicao-pd-actc.png)
 
@@ -287,7 +287,9 @@ O percentual das receitas totais saiu de 0,10% em 2000, saltou para 2,41% em 200
 
 ### Posição relativa
 
-| Território | Peso médio de C&T nas receitas, 2000–2023 |
+A posição relativa é lida em duas janelas, sempre identificadas: a média de **2000–2023**, que considera toda a série histórica, e a média de **2008–2023**, que considera o período posterior ao salto catarinense de 2008, quando Santa Catarina muda de patamar. As duas médias não são intercambiáveis: a primeira carrega os anos de base pequena, a segunda descreve o comportamento depois da quebra.
+
+| Território | Peso médio de C&T nas receitas, 2000–2023 (série completa) |
 |---|---:|
 | Paraná | 2,35% |
 | Brasil — total dos governos estaduais | 1,86% |
@@ -295,7 +297,7 @@ O percentual das receitas totais saiu de 0,10% em 2000, saltou para 2,41% em 200
 | Região Sul como um todo | 1,40% |
 | Rio Grande do Sul | 0,60% |
 
-Na média de 2008 a 2023, período posterior ao salto catarinense, o peso foi de 2,35% no Paraná, 1,94% no total dos governos estaduais, 1,93% em Santa Catarina, 1,50% na Região Sul e 0,63% no Rio Grande do Sul.
+Na média de **2008–2023** (período posterior ao salto catarinense), o peso médio foi de 2,35% no Paraná, 1,94% no total dos governos estaduais, 1,93% em Santa Catarina, 1,50% na Região Sul e 0,63% no Rio Grande do Sul.
 
 Pelo percentual das receitas totais, o Paraná sustenta o maior peso em C&T durante quase toda a série e o Rio Grande do Sul permanece bem abaixo dos demais. Santa Catarina começa no menor patamar, salta em 2008, ultrapassa a Região Sul como um todo e permanece acima da região de 2008 a 2021, empata em 2022 e fica abaixo em 2023, quando ocupa a quarta posição entre os cinco territórios comparados, acima apenas do Rio Grande do Sul. O salto de 2008 aparece só em Santa Catarina: os demais territórios não apresentam quebra naquele ano, o que aponta para um fenômeno estadual, a investigar em contexto, sem inferir causalidade.
 
@@ -406,6 +408,8 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 │   ├── 01_conhecer_dados.ipynb
 │   ├── 02_eda.ipynb
 │   └── 03_visualizacoes.ipynb
+├── sql/
+│   └── consultas.sql
 ├── src/
 │   ├── extract.py
 │   └── transform.py
