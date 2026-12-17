@@ -244,12 +244,7 @@ A análise exploratória contempla:
 
 ### Visualizações
 
-Foram produzidas visualizações da:
-
-- evolução do dispêndio de Santa Catarina em C&T;
-- composição entre P&D e ACTC, testada em área empilhada e em linhas, com as linhas mantidas por legibilidade;
-- trajetória do percentual das receitas totais;
-- comparação do peso nas receitas entre os territórios.
+**Escolhas de visualização.** Os gráficos seguem uma paleta única, em tons de roxo, que identifica o projeto. Como tons próximos são difíceis de distinguir, a leitura não depende apenas da cor: as séries se diferenciam também pelo estilo do traço (contínuo ou tracejado) e por rótulos diretos nas linhas, e as ressalvas da análise (valores correntes, base pequena, possível mudança na receita da fonte) aparecem no próprio gráfico. Todos trazem título descritivo, eixos com unidade, fonte e eixo vertical iniciando em zero. Na comparação entre territórios, Santa Catarina é a única série em roxo, e os demais territórios aparecem em cinza, para levar o olhar ao estado analisado.
 
 ---
 
@@ -393,25 +388,31 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 ```text
 05_Projeto_Final_MariaLauraDaSilva_T3/
 ├── data/
+│   ├── processed/
+│   │   └── dispendio_ct_tratado.csv
+│   ├── analise_dispendio_ciencia_tecnologia_inovacao_sc.db
 │   └── INDICADORES_CeT_PUB_2025.xlsx
 ├── docs/
 │   └── referencias/
 │       └── MCTI/
 │           └── Leiame.txt
 ├── imagens/
-│   └── Fluxo_da_analise.jpeg
+│   ├── composicao-pd-actc.png
+│   ├── evolucao-dispendio.png
+│   ├── Fluxo_da_analise.jpeg
+│   ├── peso-nas-receitas.png
+│   └── posicao-relativa.png
 ├── notebooks/
 │   ├── 01_conhecer_dados.ipynb
 │   ├── 02_eda.ipynb
 │   └── 03_visualizacoes.ipynb
 ├── src/
 │   ├── extract.py
-│   ├── transform.py
-│   └── analysis.py
+│   └── transform.py
 ├── .gitignore
 ├── carga_sqlite.py
-├── requirements.txt
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ---
