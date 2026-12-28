@@ -2,7 +2,7 @@
 
 **Maria Laura Corrêa da Silva · T3 · Visualização de Dados e Business Intelligence**
 
-![Fluxo da análise](imagens/Fluxo_da_analise.jpeg)
+![Fluxo da análise](imagens/fluxo_da_analise.jpeg)
 
 ---
 
@@ -121,7 +121,7 @@ Essas informações entram como **contexto qualitativo para a interpretação**,
 
 A base não contém dados pessoais. O arquivo `docs/referencias/MCTI/Leiame.txt` é o leiame oficial que a acompanha.
 
-**Por que uma única fonte:** os Indicadores do MCTI são a série oficial brasileira de dispêndio em C&T, com metodologia documentada e comparabilidade entre estados e ao longo do tempo — o que a pergunta exige. As fontes primárias dessa consolidação não são refeitas aqui (Balanços Gerais, levantamentos das secretarias, dados de receitas), pois isso perderia a padronização que permite comparar SC, PR, RS, Sul e o total dos governos estaduais do mesmo jeito. Em verificação de 12 de dezembro de 2026, o SC Mais Inovação disponibilizava guias e números de atividade, sem relatório ou base aberta de dispêndio em C&T; por isso entra como contexto qualitativo, não como fonte quantitativa concorrente.
+**Série histórica fechada, 2000–2023, fonte única MCTI:** trata-se de série encerrada no recorte analisado, sem atualização contínua; por isso os painéis informam fonte, período e valores correntes, e não data de última atualização. **Por que uma única fonte:** os Indicadores do MCTI são a série oficial brasileira de dispêndio em C&T, com metodologia documentada e comparabilidade entre estados e ao longo do tempo — o que a pergunta exige. As fontes primárias dessa consolidação não são refeitas aqui (Balanços Gerais, levantamentos das secretarias, dados de receitas), pois isso perderia a padronização que permite comparar SC, PR, RS, Sul e o total dos governos estaduais do mesmo jeito. Em verificação de 12 de dezembro de 2026, o SC Mais Inovação disponibilizava guias e números de atividade, sem relatório ou base aberta de dispêndio em C&T; por isso entra como contexto qualitativo, não como fonte quantitativa concorrente.
 
 Estruturas centrais:
 
@@ -313,9 +313,13 @@ Em reais correntes, o dispêndio cresce quase sem parar. No peso nas receitas, a
 
 ## 💬 Discussão e conclusão
 
+A pergunta foi como se comportou, entre 2000 e 2023, o dispêndio estadual de Santa Catarina em Ciência e Tecnologia, e como ele se compara ao Paraná, ao Rio Grande do Sul e à Região Sul. A resposta, em uma frase, é a manchete deste trabalho: mais recursos em valores correntes, menor peso relativo nas receitas. Em 2023, o dispêndio foi de R$ 904,8 milhões correntes e 1,53% das receitas totais, abaixo do pico de 2,63% em 2009 e da Região Sul no mesmo ano, 1,59%. Essa diferença entre volume e peso relativo é a principal chave de leitura do estudo.
 
+**Interpretação e limites.** A trajetória apresenta descontinuidades que não podem ser explicadas apenas pelos indicadores disponíveis. O salto de 2008 permanece sem causa identificada: pode refletir esforço real, reclassificação ou mudança de cobertura. Em 2013, o dispêndio subiu 13,8% e o crescimento da receita implícita foi de 53,6%, aproximadamente 5,6 vezes a mediana anual de crescimento de 9,5% observada no período, com altas semelhantes nos demais territórios, o que sugere, sem provar, mudança de cobertura ou de definição da receita. São sinais que justificam investigação adicional e cautela na comparação temporal, não atribuição de causas. Esta análise descritiva não estabelece causalidade, não mede impacto de políticas e não avalia programas posteriores ao fim da série.
 
-<!-- Em construção: interpretação dos resultados, limites do que pode ser inferido e perguntas que ficam para o futuro. Diferenciar observação, hipótese e recomendação. -->
+**Contexto.** O número não mora sozinho. O dispêndio estadual em C&T ganha significado quando lido no território e no ecossistema de ciência, tecnologia e inovação de Santa Catarina: quem decide, quem financia, quem produz conhecimento, quem articula e onde cada ator se posiciona nesse mapa. Esse aprofundamento, com observação, registro institucional e interpretação separados, está no relatório *Território e ecossistema*. O contexto não substitui a evidência da série histórica nem autoriza concluir relação entre crescimento do setor e dispêndio público.
+
+**Conclusão e recomendação.** A investigação deixa uma referência para leituras futuras: acompanhar o volume de recursos é importante, mas compreender sua participação nas receitas e sua distribuição entre P&D e ACTC oferece perspectiva mais consistente. Para quem decide e financia, ficam três perguntas diante de qualquer número: quanto, comparado com quando e comparado com quem? Quando a série do MCTI avançar para além de 2023, será prudente parear o dispêndio com o contexto institucional e econômico no mesmo ano, sem inferir causalidade. Até lá, este trabalho deixa a linha de base: a trajetória que antecede as políticas recentes e permite, no futuro, observar o movimento com a mesma régua.
 
 ---
 
@@ -323,7 +327,11 @@ Em reais correntes, o dispêndio cresce quase sem parar. No peso nas receitas, a
 
 
 
-<!-- Em construção: como o pipeline poderia ser usado em ambiente corporativo/profissional — atualização anual da base, qualidade, segurança, privacidade, governança e manutenção. -->
+Em ambiente profissional, este pipeline serviria como rotina anual de leitura do financiamento estadual em C&T, não como painel vivo. A cada nova publicação do MCTI, uma pessoa responsável baixaria a base, preservaria a versão anterior com nome datado, rodaria o ETL e só liberaria painéis e relatório depois de conferir indicadores, territórios e eventuais quebras de série. Também verificaria mudanças nas definições, na metodologia e na cobertura dos indicadores, para garantir que comparações entre diferentes edições da base fossem consistentes.
+
+O acesso seria separado por função: edição restrita a quem mantém, leitura pública ou interna conforme a organização, credenciais fora do código e nenhum dado interno misturado à série pública sem registro de origem. Mudanças em indicadores, manchetes ou conclusões passariam por revisão analítica, com fonte, data e motivo documentados.
+
+Mantida essa governança, a troca de ferramenta não muda a investigação. O que se preserva é a régua: quanto, comparado com quando e comparado com quem.
 
 ---
 
@@ -331,10 +339,10 @@ Em reais correntes, o dispêndio cresce quase sem parar. No peso nas receitas, a
 
 
 
-As duas frentes respondem à mesma pergunta, a partir da mesma base tratada, com funções distintas: o Streamlit como experiência de exploração da investigação e o Looker Studio como síntese visual dos achados.
+As duas aplicações de BI respondem à mesma pergunta, a partir da mesma base tratada: Looker Studio, painel de decisão; Streamlit, ambiente de exploração.
 
 - **Streamlit:** <!-- link da aplicação publicada -->
-- **Looker Studio:** <!-- link do painel -->
+- **Looker Studio:** [Dispêndio estadual em C&T — Santa Catarina](https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844)
 
 <!-- Em construção: resumo das funcionalidades e instruções de navegação de cada painel. -->
 
@@ -344,7 +352,27 @@ As duas frentes respondem à mesma pergunta, a partir da mesma base tratada, com
 
 
 
-<!-- Em construção: Streamlit × Looker Studio — esforço, flexibilidade, curva de aprendizado, custo/licenciamento, versionamento/reprodutibilidade/manutenção, governança/segurança/compartilhamento e quando escolher cada uma. -->
+### Minha experiência com o Looker Studio
+
+O Looker foi o bicho-papão deste projeto. Não pela construção dos gráficos, mas pela curva de aprendizado de uma ferramenta proprietária: conectar fontes, criar campos calculados, configurar filtros e controles de período e organizar um painel funcional para consulta por outras pessoas.
+
+Construí uma página única de rolagem, em formato de jornal, com manchete, cartões de indicadores de 2023 e quatro dimensões analíticas: Trajetória, Composição, Ritmo e Contexto. A experiência exigiu equilibrar informação e legibilidade, usando títulos diretos, textos curtos e gráficos como evidências da análise.
+
+A ferramenta oferece recursos de configuração visual e interação sem exigir programação para cada elemento, mas sua flexibilidade está vinculada aos componentes e às possibilidades de personalização da plataforma. Durante o desenvolvimento, enfrentei questões como filtrar corretamente as medidas, formatar percentuais, controlar os efeitos dos filtros cruzados e evitar que cartões fixos exibissem dados ausentes após uma interação.
+
+A identidade visual seguiu uma direção editorial: fundo creme, preto e branco, com cores reservadas aos gráficos e ao sistema de conceitos da análise. Essa escolha buscou priorizar a informação, sem depender de excesso de elementos visuais.
+
+Utilizei o Looker Studio em sua modalidade gratuita, com conta Google, sem custo de licença para este projeto. Por ser uma solução em nuvem, facilita o compartilhamento por link e o acesso ao painel, conforme as permissões configuradas, mas mantém a dependência do ecossistema Google e das condições de serviço da plataforma.
+
+A manutenção envolve acompanhar as fontes de dados e revisar campos calculados, filtros e configurações do relatório. A reprodutibilidade da análise não está garantida apenas pelo compartilhamento do painel: depende também da preservação da base tratada, das regras de transformação e da documentação do processo.
+
+O desenvolvimento exigiu tempo de exploração e ajustes até alcançar uma visualização funcional. Em compensação, permitiu construir e disponibilizar uma interface de BI sem desenvolver toda a camada de apresentação em código.
+
+Escolheria o Looker para compartilhar indicadores e análises em painéis de consulta, especialmente quando a prioridade é facilitar o acesso e a interação de diferentes públicos. Sua adequação a projetos que exigem personalização mais ampla, controle de código e rastreabilidade das alterações precisa ser avaliada em função dessas necessidades.
+
+Esta experiência representou minha etapa hands-on com uma ferramenta proprietária de BI. A comparação com o Streamlit permitirá avaliar como a abordagem code-on, baseada em Python, altera o esforço de desenvolvimento, a flexibilidade, a manutenção e as possibilidades de exploração da narrativa analítica.
+
+<!-- Em construção: experiência com o Streamlit pelos mesmos critérios e, depois, texto de comparação Streamlit × Looker Studio. -->
 
 ---
 
@@ -401,7 +429,7 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 ├── imagens/
 │   ├── composicao-pd-actc.png
 │   ├── evolucao-dispendio.png
-│   ├── Fluxo_da_analise.jpeg
+│   ├── fluxo_da_analise.jpeg
 │   ├── peso-nas-receitas.png
 │   └── posicao-relativa.png
 ├── notebooks/
@@ -468,6 +496,10 @@ Commits pequenos e mensagens objetivas, separados por etapa. A história do repo
 - **Datas de lançamento:** SC Mais Inovação, outubro de 2024 — https://ciasc.sc.gov.br/sc-mais-inovacao-ciasc-prestigia-lancamento-do-programa-do-governo-do-estado-que-visa-ampliar-rede-de-centros-de-inovacao/ ; SCTEC, dezembro de 2025, turmas a partir de 2026 — https://fiesc.com.br/pt-br/imprensa/governo-do-estado-oferece-155-mil-vagas-gratuitas-em-cursos-de-tecnologia-e-ia
 - **Contexto institucional:** legislação estadual da SCTI; Plano Plurianual 2024–2027; IBID SC 2030.
 
+**Visualização de dados**
+
+- **SCHWABISH, Jonathan.** *Better Data Visualizations: A Guide for Scholars, Researchers, and Wonks*. New York: Columbia University Press, 2021.
+
 **Ferramentas**
 
 - **Bibliotecas e ferramentas:** ver seção Tecnologias e ferramentas.
@@ -480,7 +512,7 @@ Commits pequenos e mensagens objetivas, separados por etapa. A história do repo
 
 
 - **Aplicação Streamlit:** <!-- link -->
-- **Painel Looker Studio:** <!-- link -->
+- **Painel Looker Studio:** https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844
 - **Vídeo explicativo (até 3 minutos):** <!-- link -->
 - **Postagem no LinkedIn:** <!-- link -->
 
