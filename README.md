@@ -341,7 +341,7 @@ Mantida essa governança, a troca de ferramenta não muda a investigação. O qu
 
 As duas aplicações de BI respondem à mesma pergunta, a partir da mesma base tratada: Looker Studio, painel de decisão; Streamlit, ambiente de exploração.
 
-- **Streamlit:** <!-- link da aplicação publicada -->
+- **Streamlit:** [Scout Journal · Edição C&T](https://scout-journal-ct.streamlit.app)
 - **Looker Studio:** [Dispêndio estadual em C&T — Santa Catarina](https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844)
 
 <!-- Em construção: resumo das funcionalidades e instruções de navegação de cada painel. -->
@@ -513,7 +513,7 @@ Commits pequenos e mensagens objetivas, separados por etapa. A história do repo
 
 
 
-- **Aplicação Streamlit:** <!-- link -->
+- **Aplicação Streamlit:** https://scout-journal-ct.streamlit.app
 - **Painel Looker Studio:** https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844
 - **Vídeo explicativo (até 3 minutos):** <!-- link -->
 - **Postagem no LinkedIn:** <!-- link -->
