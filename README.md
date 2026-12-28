@@ -423,6 +423,7 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 │   ├── analise_dispendio_ciencia_tecnologia_inovacao_sc.db
 │   └── INDICADORES_CeT_PUB_2025.xlsx
 ├── docs/
+│   ├── territorio-e-ecossistema.pdf
 │   └── referencias/
 │       └── MCTI/
 │           └── Leiame.txt
@@ -431,17 +432,18 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 │   ├── evolucao-dispendio.png
 │   ├── fluxo_da_analise.jpeg
 │   ├── peso-nas-receitas.png
-│   └── posicao-relativa.png
+│   ├── posicao-relativa.png
+│   └── radar-cti.png
 ├── notebooks/
 │   ├── 01_conhecer_dados.ipynb
-│   ├── 02_eda.ipynb
-│   └── 03_visualizacoes.ipynb
+│   └── 02_eda.ipynb
 ├── sql/
 │   └── consultas.sql
 ├── src/
 │   ├── extract.py
 │   └── transform.py
 ├── .gitignore
+├── app.py
 ├── carga_sqlite.py
 ├── README.md
 └── requirements.txt
