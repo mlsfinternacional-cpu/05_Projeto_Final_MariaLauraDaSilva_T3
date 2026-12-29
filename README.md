@@ -4,33 +4,24 @@
 
 ![Fluxo da análise](imagens/fluxo_da_analise.jpeg)
 
+
+
 ---
 
 ## 📌 Navegação
 
+| Investigação | Evidência | Entrega |
+|---|---|---|
+| [Objetivo](#-objetivo) | [Análise](#-análise) | [Aplicações de BI](#️-aplicações-de-bi) |
+| [Pergunta](#-pergunta-de-investigação) | [Resultados](#-resultados) | [Comparação](#-comparação-entre-as-ferramentas) |
+| [Escopo](#-escopo-e-resultados-esperados) | [Discussão e conclusão](#-discussão-e-conclusão) | [Links de entrega](#-links-de-entrega) |
+| [Dados](#️-dados) | [Aplicação profissional](#-aplicação-profissional) | [Como executar](#️-como-executar) |
+| [Modelagem](#️-modelagem) | [Limitações](#️-limitações-e-melhorias-futuras) | [Estrutura](#-estrutura) |
+| [Metodologia](#-metodologia) | [Tecnologias](#️-tecnologias-e-ferramentas) | [Versionamento](#-versionamento) |
+| [Glossário](#-glossário) | [Créditos e referências](#-créditos-e-referências) | [Licença](#-licença) |
 
 
-- [Objetivo](#-objetivo)
-- [Pergunta de investigação](#-pergunta-de-investigação)
-- [Escopo e resultados esperados](#-escopo-e-resultados-esperados)
-- [Dados](#️-dados)
-- [Modelagem](#️-modelagem)
-- [Metodologia](#-metodologia)
-- [Análise](#-análise)
-- [Aplicações de BI](#️-aplicações-de-bi)
-- [Resultados](#-resultados)
-- [Discussão e conclusão](#-discussão-e-conclusão)
-- [Aplicação profissional](#-aplicação-profissional)
-- [Comparação entre as ferramentas](#-comparação-entre-as-ferramentas)
-- [Limitações e melhorias futuras](#️-limitações-e-melhorias-futuras)
-- [Tecnologias e ferramentas](#️-tecnologias-e-ferramentas)
-- [Estrutura](#-estrutura)
-- [Como executar](#️-como-executar)
-- [Versionamento](#-versionamento)
-- [Glossário](#-glossário)
-- [Créditos e referências](#-créditos-e-referências)
-- [Links de entrega](#-links-de-entrega)
-- [Licença](#-licença)
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -40,9 +31,14 @@
 
 Analisar a evolução do dispêndio do governo estadual de Santa Catarina em Ciência e Tecnologia (C&T) entre 2000 e 2023, a partir de dados públicos do Ministério da Ciência, Tecnologia e Inovação (MCTI).
 
+**Por que importa:** quem decide e financia ciência em Santa Catarina precisa distinguir crescimento em reais correntes de peso relativo nas receitas. Sem essa régua, um valor recorde pode esconder participação menor no orçamento estadual e posição frágil frente aos vizinhos do Sul.
+
 O projeto percorre o caminho completo — conhecimento da fonte, modelagem dimensional, banco SQLite, consultas SQL, análise exploratória em Python e duas frentes de BI, Streamlit e Looker Studio, respondendo à mesma pergunta. A análise é descritiva e não estabelece relações de causa e efeito. A inovação é o campo em que o tema se insere; os indicadores do núcleo medem C&T, não inovação diretamente.
 
 > **Trajetória do projeto:** começou como proposta para o projeto avaliativo do Módulo 1, com a estruturação da fonte e a modelagem. Naquela etapa, o edital definiu um dataset específico (base de RH) e o projeto foi pausado. No Módulo 2, com tema livre, foi retomado e reestruturado como projeto final.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -81,7 +77,7 @@ Os valores monetários da base são correntes (nominais): em 24 anos, misturam e
 
 ### Contexto de campo
 
-O contexto institucional detalhado será registrado em relatório próprio em `docs/contexto.md`, separado da evidência quantitativa da base do MCTI. Esta seção resume apenas o enquadramento necessário à leitura do projeto.
+O contexto institucional detalhado será registrado em relatório próprio em `docs/territorio-e-ecossistema.pdf`, separado da evidência quantitativa da base do MCTI. Esta seção resume apenas o enquadramento necessário à leitura do projeto.
 
 
 Este projeto nasce dentro do ecossistema catarinense de inovação, onde a autora se insere a partir do SCTEC, programa estadual de qualificação profissional executado pelo SENAI/SC, no qual desenvolve este trabalho. Em paralelo, o estado mantém o **SC Mais Inovação**, programa da Secretaria de Estado da Ciência, Tecnologia e Inovação (SCTI) voltado ao fortalecimento do ecossistema nas 21 microrregiões, com centros e agentes de inovação, conexão entre empresas, startups, academia e governo, financiamento, governança e mapeamento de demandas municipais.
@@ -89,6 +85,9 @@ Este projeto nasce dentro do ecossistema catarinense de inovação, onde a autor
 São programas de naturezas diferentes: o SCTEC forma pessoas; o SC Mais Inovação articula o território. Este projeto se situa no encontro dos dois — uma análise de dados sobre o financiamento público da ciência catarinense, produzida dentro do próprio ecossistema que ela estuda.
 
 Essas informações entram como **contexto qualitativo para a interpretação**, sem serem incorporadas à série do MCTI como dados quantitativos: de um lado, o que os dados públicos mostram sobre o dispêndio em C&T; do outro, como a política de inovação está sendo apresentada e operacionalizada no território.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -101,6 +100,9 @@ Essas informações entram como **contexto qualitativo para a interpretação**,
 **Entregas pretendidas:** base tratada única e reproduzível, notebooks de EDA e estatística, aplicação Streamlit publicada e painel Looker Studio respondendo à mesma pergunta, resultados com evidências indicadas e discussão que diferencie observação, hipótese e recomendação.
 
 **O que não será tratado:** causalidade entre investimento e resultados econômicos ou sociais; avaliação de impacto de políticas públicas; comparação entre estados em valores absolutos — a posição relativa usa o percentual das receitas totais; soma de indicadores de tipos diferentes para fabricar um total que a fonte não oferece.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -131,6 +133,9 @@ Estruturas centrais:
 | `INDICADORES_VALOR` | Valores anuais de cada indicador |
 
 A ligação entre elas é a coluna `INDICADOR`. As estruturas auxiliares (`TABELA_UF`, `TABELA_UNIVERSIDADE`, `TABELAS` e `ESTUDO`) foram analisadas e não promovidas ao modelo principal, por não haver chave de ligação direta com a tabela fato que justificasse sua promoção a dimensões analíticas neste recorte.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -183,6 +188,9 @@ O campo `VALOR` é numérico e sua interpretação depende de `TIPO_INDICADOR` (
 
 **Onde está Santa Catarina no modelo?** Na fonte, a UF está codificada no próprio indicador, no padrão `..._REG_<região>_<UF>` (ex.: `DISP_EST_CT_REG_S_SC`). O ETL usa uma **lista explícita de 25 indicadores** — não um filtro por sufixo: 5 de Santa Catarina (C&T, P&D e ACTC em valor corrente, mais C&T e P&D em percentual das receitas totais) e os mesmos 5 para Paraná, Rio Grande do Sul, Região Sul e Brasil — total dos governos estaduais. O Brasil entra como quadro de fechamento, no mesmo conceito estadual dos demais territórios: soma dos governos estaduais a partir dos Balanços Gerais, sem dispêndio federal ou empresarial. Na inspeção da base, os 25 códigos foram conferidos no catálogo e na tabela de valores: série completa de 2000 a 2023, 600 registros, sem faltantes e sem duplicados. A nomenclatura da fonte tem duas particularidades registradas: a Região Sul usa o sufixo `_REG_S` e o percentual das receitas do total estadual usa `_TOT_PCRT`. O catálogo tem oito indicadores catarinenses do grupo `Estadual`, com série de 2000 a 2023; os três restantes (orçamento executado em P&D, pós-graduação e UDESC) ficam como complemento, fora do núcleo.
 
+
+[↑ Voltar à navegação](#-navegação)
+
 ---
 
 ## 🧭 Metodologia
@@ -194,6 +202,9 @@ O campo `VALOR` é numérico e sua interpretação depende de `TIPO_INDICADOR` (
 Princípio orientador: **pergunta → dado → estrutura → consulta → análise → evidência → interpretação**.
 
 As consultas SQL relacionam as estruturas do modelo, aplicam o recorte, organizam a série temporal, agregam e investigam variações. O tratamento parte da análise exploratória, com transformações documentadas e sem alterar a fonte original. A contextualização de campo entra depois dos resultados quantitativos: **resultado quantitativo → contexto de campo → insight**.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -217,15 +228,23 @@ As consultas SQL relacionam as estruturas do modelo, aplicam o recorte, organiza
 
 A ferramenta proprietária escolhida é o Looker Studio: gratuita, integrada ao ecossistema Google e adequada a painéis de síntese compartilháveis por link.
 
-Documentação oficial: [Python](https://docs.python.org/pt-br/3/) · [Pandas](https://pandas.pydata.org/docs/) · [SQLite](https://www.sqlite.org/docs.html) · [Seaborn](https://seaborn.pydata.org/) · [Streamlit](https://docs.streamlit.io/) · [Looker Studio](https://support.google.com/looker-studio)
+Documentação oficial: [Python](https://docs.python.org/pt-br/3/) · [Pandas](https://pandas.pydata.org/docs/) · [SQLite](https://www.sqlite.org/docs.html) · [Seaborn](https://seaborn.pydata.org/) · [Streamlit](https://docs.streamlit.io/) · [Plotly](https://plotly.com/python/) · [Looker Studio](https://support.google.com/looker-studio)
 
 ### Declaração de uso de IA generativa
 
-O desenvolvimento contou com apoio de IA generativa — ChatGPT, Muse e Claude, até o momento — na organização do repositório, adequação de conformidade com o edital, documentação e apoio à análise. As decisões analíticas, a escolha do tema, a revisão analítica e a interpretação dos resultados são da autora.
+O desenvolvimento deste projeto contou com o apoio de ferramentas de IA generativa — ChatGPT (OpenAI), Muse (Meta) e Claude (Anthropic) — utilizadas entre ago/2026 e jan/2027, e integradas ao fluxo de trabalho em diferentes etapas: organização do repositório, adequação e conferência de conformidade com o edital, documentação, exploração e discussão de alternativas analíticas, revisão de código e apoio à interpretação.
+
+As ferramentas foram utilizadas como recursos de assistência, exploração e interlocução, sem substituir o conhecimento técnico, a avaliação crítica ou o julgamento da autora. As decisões metodológicas e analíticas, a seleção e validação das evidências e a interpretação dos resultados permaneceram sob sua responsabilidade.
+
+O código e os textos sugeridos por IA foram revisados, testados e adaptados pela autora. Os números foram conferidos contra o notebook de análise e a fonte MCTI, e links e datas foram verificados manualmente. A postura de uso crítico da IA dialoga com a seção “Uso crítico da IA” da pesquisa da autora citada em Produção própria relacionada.
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
 ## 📊 Análise
+
+Medidas estatísticas utilizadas e como lê-las: médias por janela, 2000–2023 e 2008–2023, descrevem nível médio sem apagar a trajetória; mediana de crescimento resume variação típica sem deixar um salto dominar; participação P&D/ACTC mostra composição dentro do mesmo ano; variação em pontos percentuais compara percentuais das receitas sem confundir com variação percentual.
 
 
 
@@ -246,13 +265,16 @@ A análise exploratória contempla:
 
 **Escolhas de visualização.** A linguagem visual foi concebida para manter unidade entre os gráficos e favorecer a identificação dos padrões relevantes em cada dimensão da análise. A diferenciação das séries combina recursos cromáticos, estilos de traço e identificação direta, evitando que a interpretação dependa exclusivamente da percepção das cores. Títulos descritivos, unidades de medida, fontes e referências temporais contextualizam cada representação. Ressalvas que afetam a interpretação dos resultados, como valores correntes, períodos de base reduzida e possíveis alterações na composição da receita da fonte, são incorporadas aos próprios gráficos. Nas comparações territoriais, a hierarquia visual destaca Santa Catarina, preservando os demais territórios como referência comparativa.
 
+
+[↑ Voltar à navegação](#-navegação)
+
 ---
 
 ## 📈 Resultados
 
 
 
-Resultados preliminares da análise exploratória, registrados a partir da análise exploratória. A evidência de cada achado está no notebook `notebooks/02_eda.ipynb`.
+Resultados da análise exploratória. A evidência de cada achado está no notebook `notebooks/02_eda.ipynb`.
 
 ### Santa Catarina em marcos da série
 
@@ -309,6 +331,9 @@ O valor em reais, isoladamente, não explica o esforço do estado em ciência e 
 
 Em reais correntes, o dispêndio cresce quase sem parar. No peso nas receitas, a prioridade relativa foi maior no fim dos anos 2000 do que em 2023: mais dinheiro, menor parcela das receitas. Diante de um número absoluto, as perguntas são de quanto, comparado com quando e comparado com quem.
 
+
+[↑ Voltar à navegação](#-navegação)
+
 ---
 
 ## 💬 Discussão e conclusão
@@ -321,6 +346,9 @@ A pergunta foi como se comportou, entre 2000 e 2023, o dispêndio estadual de Sa
 
 **Conclusão e recomendação.** A investigação deixa uma referência para leituras futuras: acompanhar o volume de recursos é importante, mas compreender sua participação nas receitas e sua distribuição entre P&D e ACTC oferece perspectiva mais consistente. Para quem decide e financia, ficam três perguntas diante de qualquer número: quanto, comparado com quando e comparado com quem? Quando a série do MCTI avançar para além de 2023, será prudente parear o dispêndio com o contexto institucional e econômico no mesmo ano, sem inferir causalidade. Até lá, este trabalho deixa a linha de base: a trajetória que antecede as políticas recentes e permite, no futuro, observar o movimento com a mesma régua.
 
+
+[↑ Voltar à navegação](#-navegação)
+
 ---
 
 ## 🏢 Aplicação profissional
@@ -331,7 +359,12 @@ Em ambiente profissional, este pipeline serviria como rotina anual de leitura do
 
 O acesso seria separado por função: edição restrita a quem mantém, leitura pública ou interna conforme a organização, credenciais fora do código e nenhum dado interno misturado à série pública sem registro de origem. Mudanças em indicadores, manchetes ou conclusões passariam por revisão analítica, com fonte, data e motivo documentados.
 
+O valor potencial é transformar publicação anual em leitura comparável para decisão, sem depender de memória individual. Os riscos são mudança de definição na fonte, leitura causal indevida, mistura de dado interno sem origem registrada e painel desatualizado apresentado como atual.
+
 Mantida essa governança, a troca de ferramenta não muda a investigação. O que se preserva é a régua: quanto, comparado com quando e comparado com quem.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -344,35 +377,45 @@ As duas aplicações de BI respondem à mesma pergunta, a partir da mesma base t
 - **Streamlit:** [Scout Journal · Edição C&T](https://scout-journal-ct.streamlit.app)
 - **Looker Studio:** [Dispêndio estadual em C&T — Santa Catarina](https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844)
 
-<!-- Em construção: resumo das funcionalidades e instruções de navegação de cada painel. -->
+**Streamlit, funcionalidades e navegação:** capa Scout Journal com manchete, radar e indicadores; portas 01 Trajetória, 02 Composição, 03 Ritmo e 04 Contexto com texto, gráfico interativo e ressalva; porta Território e ecossistema com relatório em PDF para leitura e download; botão voltar à capa ao fim de cada porta. Fonte, período e valores correntes aparecem no rodapé.
+
+**Looker Studio, funcionalidades e navegação:** página única com cartões de 2023 e blocos Trajetória, Composição, Ritmo e Contexto; seletor de período no topo; clicar em um ano filtra a página inteira, desfazer no X da etiqueta. Cartões fixos de 2023 podem mostrar ausência de dados quando outro ano está filtrado.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
 ## ⚖️ Comparação entre as ferramentas
 
+### Looker Studio — experiência hands-on
+
+Desenvolvi um painel de consulta com indicadores de 2023 e quatro dimensões analíticas. A experiência envolveu conexão de fontes, configuração de filtros, campos calculados, formatação de percentuais e interações. A ferramenta facilita a construção e o compartilhamento de painéis sem exigir programação, mas a personalização depende dos componentes disponíveis na plataforma. Utilizei a modalidade gratuita.
+
+### Streamlit — experiência code-on
+
+Em Python, desenvolvi o Scout Journal · Edição C&T, com capa, indicadores, navegação e relatório incorporado, utilizando a mesma base tratada. O código ampliou meu controle sobre interface, identidade visual e narrativa. Os commits permitem acompanhar as alterações. Em contrapartida, cada ajuste exige edição, testes, gerenciamento de dependências e nova publicação.
+
+### O que a experiência revelou
+
+O Looker mostrou-se mais adequado à consulta rápida de indicadores e ao compartilhamento com diferentes públicos. O Streamlit ofereceu maior liberdade para construir uma experiência de exploração guiada e com identidade própria. Essa liberdade exige planejamento e controle de escopo: sem limites definidos, os ajustes podem se multiplicar. Nas duas aplicações, a definição prévia da pergunta, das dimensões e da hierarquia da informação orientou o desenvolvimento.
+
+A escolha depende do propósito, do nível de personalização desejado e dos recursos disponíveis para manutenção e publicação.
+
+| Critério | Looker Studio | Streamlit |
+|---|---|---|
+| Tempo e esforço | Construção visual mais rápida; esforço concentrado em fontes, filtros e formatação | Mais tempo de construção e testes; esforço em código, dependências e publicação |
+| Flexibilidade e personalização | Limitada aos componentes e às fontes da plataforma | Ampla: interface, identidade visual, narrativa e comportamento definidos em código |
+| Curva de aprendizado | Ferramenta proprietária, fontes, filtros e campos calculados | Python, código, testes e publicação |
+| Custo e licença | Gratuito neste projeto, conta Google | Gratuito neste projeto, Community Cloud |
+| Dependência do fornecedor | Ecossistema Google e componentes da plataforma | Plataforma de hospedagem e bibliotecas Python |
+| Versionamento | Painel não vai para o Git; link e capturas em `bi/` | Código, base e relatório versionados por commits |
+| Reprodutibilidade | Depende da base tratada e da documentação do processo | Repositório reproduz aplicação a partir da base tratada |
+| Governança e segurança | Permissões de compartilhamento por link, leitura pública | Repositório público, sem credenciais no código |
+| Quando escolher | Consulta rápida e compartilhamento com diferentes públicos | Narrativa, identidade editorial e exploração guiada |
 
 
-### Minha experiência com o Looker Studio
-
-O Looker foi o bicho-papão deste projeto. Não pela construção dos gráficos, mas pela curva de aprendizado de uma ferramenta proprietária: conectar fontes, criar campos calculados, configurar filtros e controles de período e organizar um painel funcional para consulta por outras pessoas.
-
-Construí uma página única de rolagem, em formato de jornal, com manchete, cartões de indicadores de 2023 e quatro dimensões analíticas: Trajetória, Composição, Ritmo e Contexto. A experiência exigiu equilibrar informação e legibilidade, usando títulos diretos, textos curtos e gráficos como evidências da análise.
-
-A ferramenta oferece recursos de configuração visual e interação sem exigir programação para cada elemento, mas sua flexibilidade está vinculada aos componentes e às possibilidades de personalização da plataforma. Durante o desenvolvimento, enfrentei questões como filtrar corretamente as medidas, formatar percentuais, controlar os efeitos dos filtros cruzados e evitar que cartões fixos exibissem dados ausentes após uma interação.
-
-A identidade visual seguiu uma direção editorial: fundo creme, preto e branco, com cores reservadas aos gráficos e ao sistema de conceitos da análise. Essa escolha buscou priorizar a informação, sem depender de excesso de elementos visuais.
-
-Utilizei o Looker Studio em sua modalidade gratuita, com conta Google, sem custo de licença para este projeto. Por ser uma solução em nuvem, facilita o compartilhamento por link e o acesso ao painel, conforme as permissões configuradas, mas mantém a dependência do ecossistema Google e das condições de serviço da plataforma.
-
-A manutenção envolve acompanhar as fontes de dados e revisar campos calculados, filtros e configurações do relatório. A reprodutibilidade da análise não está garantida apenas pelo compartilhamento do painel: depende também da preservação da base tratada, das regras de transformação e da documentação do processo.
-
-O desenvolvimento exigiu tempo de exploração e ajustes até alcançar uma visualização funcional. Em compensação, permitiu construir e disponibilizar uma interface de BI sem desenvolver toda a camada de apresentação em código.
-
-Escolheria o Looker para compartilhar indicadores e análises em painéis de consulta, especialmente quando a prioridade é facilitar o acesso e a interação de diferentes públicos. Sua adequação a projetos que exigem personalização mais ampla, controle de código e rastreabilidade das alterações precisa ser avaliada em função dessas necessidades.
-
-Esta experiência representou minha etapa hands-on com uma ferramenta proprietária de BI. A comparação com o Streamlit permitirá avaliar como a abordagem code-on, baseada em Python, altera o esforço de desenvolvimento, a flexibilidade, a manutenção e as possibilidades de exploração da narrativa analítica.
-
-<!-- Em construção: experiência com o Streamlit pelos mesmos critérios e, depois, texto de comparação Streamlit × Looker Studio. -->
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -388,9 +431,17 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/transform.py
 python carga_sqlite.py
+streamlit run app.py
 ```
 
-O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte dos 25 indicadores com verificações e grava a base tratada em `data/processed/dispendio_ct_tratado.csv`, a mesma lida pela EDA, pelo Streamlit e pelo Looker Studio. O `carga_sqlite.py` lê a mesma planilha e gera o banco SQLite em `data/`, com `DIM_INDICADOR`, `DIM_ANO` e `FATO_INDICADORES_VALOR`. A `DIM_TERRITORIO` é derivada na transformação (`src/transform.py`), não na carga. O banco é regenerável e não é versionado.
+Sem credenciais, sem `.env`: a aplicação lê apenas arquivos versionados do repositório.
+
+O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte dos 25 indicadores por lista explícita e grava a base tratada em `data/processed/dispendio_ct_tratado.csv`, a mesma lida pela EDA, pelo Streamlit e pelo Looker Studio. Decisões do ETL registradas: 51 registros ausentes na fonte foram excluídos por não tocarem os 25 indicadores do núcleo, 27 sem indicador e 24 sem valor; tipos foram padronizados, duplicidades verificadas e a lista explícita de indicadores define o recorte, sem inferir inclusão por nome parecido. A base tratada final tem 600 registros completos, 2000–2023, sem faltantes nem duplicados no recorte.
+
+O `carga_sqlite.py` lê a mesma planilha e gera o banco SQLite em `data/`, com `DIM_INDICADOR`, `DIM_ANO` e `FATO_INDICADORES_VALOR`. A `DIM_TERRITORIO` é derivada na transformação (`src/transform.py`), não na carga. O banco é regenerável e não é versionado.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -404,10 +455,14 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 - Comparar estados em valores absolutos seria injusto pelo tamanho diferente de cada um; a posição relativa usa o percentual das receitas totais.
 - Dispêndio em C&T não é investimento em educação: o ensino básico e médio da rede estadual é despesa da função orçamentária Educação e fica fora desta régua. O levantamento do MCTI capta secretarias de C&T, fundações de amparo à pesquisa, institutos de pesquisa, universidades estaduais e projetos da função Ciência e Tecnologia; o ensino superior entra pela parcela de pesquisa e pós-graduação.
 - A interpretação de cada valor depende do tipo do indicador; valores correntes e deflacionados não são diretamente comparáveis sem tratamento.
+- Santa Catarina está dentro da Região Sul e do total dos governos estaduais do Brasil; os agregados não são territórios independentes para soma ou comparação como se fossem pares.
 - O contexto de campo é qualitativo e não substitui a evidência da série histórica.
 - <!-- Completar com lacunas de dados, possíveis vieses e limitações observadas na análise. -->
 
 **Melhorias futuras:** <!-- melhorias técnicas e análises futuras. --> Uma delas já está desenhada: quando a série do MCTI avançar para além de 2023, cruzar o dispêndio com o movimento das políticas públicas que hoje são apenas contexto — SC Mais Inovação, SCTEC e os centros de inovação nas microrregiões. É “subir o drone e observar o movimento”: sair da série isolada e enxergar o ecossistema inteiro, com o financiamento de um lado e a articulação territorial do outro, sem inferir causalidade entre eles.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -417,10 +472,15 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 
 ```text
 05_Projeto_Final_MariaLauraDaSilva_T3/
+├── bi/
+│   ├── looker-studio.md
+│   └── capturas/
+│       ├── looker-trajetoria.png
+│       ├── looker-composicao-ritmo.png
+│       └── looker-contexto.png
 ├── data/
 │   ├── processed/
 │   │   └── dispendio_ct_tratado.csv
-│   ├── analise_dispendio_ciencia_tecnologia_inovacao_sc.db
 │   └── INDICADORES_CeT_PUB_2025.xlsx
 ├── docs/
 │   ├── territorio-e-ecossistema.pdf
@@ -449,6 +509,9 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 └── requirements.txt
 ```
 
+
+[↑ Voltar à navegação](#-navegação)
+
 ---
 
 ## 🌿 Versionamento
@@ -458,6 +521,9 @@ O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte 
 Commits pequenos e mensagens objetivas, separados por etapa. A história do repositório registra a origem no Módulo 1, a pausa e a retomada como projeto final do Módulo 2.
 
 **Branches:** `develop` é a branch de trabalho; cada etapa nasce numa branch própria (`feature/conhecer-dados`, `feature/etl`, `feature/eda`, `feature/streamlit`, `feature/looker`) e é integrada à `develop` ao fechar; `main` é a branch estável de entrega, atualizada a partir da `develop` nos marcos do projeto.
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -479,6 +545,9 @@ Commits pequenos e mensagens objetivas, separados por etapa. A história do repo
 | **BI** | Business Intelligence — visualização e painéis de indicadores |
 | **UF** | Unidade da Federação |
 
+
+[↑ Voltar à navegação](#-navegação)
+
 ---
 
 ## 🙏 Créditos e referências
@@ -487,25 +556,41 @@ Commits pequenos e mensagens objetivas, separados por etapa. A história do repo
 
 **Fonte e método**
 
-- **Fonte de dados:** MCTI, Indicadores Nacionais de Ciência, Tecnologia e Inovação — ver seção Dados.
-- **COICT, responsável pela publicação da base:** https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores
-- **O que o levantamento do MCTI capta:** notas metodológicas dos recursos aplicados pelos governos estaduais — https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores/paginas/recursos-aplicados/notas-metodologicas/recursos-aplicados-governos-estaduais-notas-metodologicas
+- **BRASIL. Ministério da Ciência, Tecnologia e Inovação (MCTI).** *Indicadores Nacionais de Ciência, Tecnologia e Inovação*. Base `INDICADORES_CeT_PUB_2025.xlsx`, publicação de 2025. Disponível em: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores. Acesso em: 21 ago. 2026.
+- **Notas metodológicas dos recursos aplicados pelos governos estaduais:** https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores/paginas/recursos-aplicados/notas-metodologicas/recursos-aplicados-governos-estaduais-notas-metodologicas. Acesso em: 12 dez. 2026.
 
 **Programas de contexto**
 
-- **SC Mais Inovação (21 microrregiões, agentes e centros de inovação):** SCTI — https://www.scti.sc.gov.br/ e Guia Executivo do DemandaSC, https://www.scmaisinovacao.scti.sc.gov.br/materiais/guia_demandasc.pdf
-- **SCTEC (programa estadual de qualificação profissional executado pelo SENAI/SC):** https://sctec.scti.sc.gov.br/
-- **Datas de lançamento:** SC Mais Inovação, outubro de 2024 — https://ciasc.sc.gov.br/sc-mais-inovacao-ciasc-prestigia-lancamento-do-programa-do-governo-do-estado-que-visa-ampliar-rede-de-centros-de-inovacao/ ; SCTEC, dezembro de 2025, turmas a partir de 2026 — https://fiesc.com.br/pt-br/imprensa/governo-do-estado-oferece-155-mil-vagas-gratuitas-em-cursos-de-tecnologia-e-ia
-- **Contexto institucional:** legislação estadual da SCTI; Plano Plurianual 2024–2027; IBID SC 2030.
+- **SC Mais Inovação (21 microrregiões, agentes e centros de inovação):** SCTI — https://www.scti.sc.gov.br/ e Guia Executivo do DemandaSC, https://www.scmaisinovacao.scti.sc.gov.br/materiais/guia_demandasc.pdf. Acesso em: 12 dez. 2026.
+- **SCTEC (programa estadual de qualificação profissional executado pelo SENAI/SC):** https://sctec.scti.sc.gov.br/. Acesso em: 12 dez. 2026.
+- **Datas de lançamento:** SC Mais Inovação, outubro de 2024 — https://ciasc.sc.gov.br/sc-mais-inovacao-ciasc-prestigia-lancamento-do-programa-do-governo-do-estado-que-visa-ampliar-rede-de-centros-de-inovacao/ ; SCTEC, dezembro de 2025, turmas a partir de 2026 — https://fiesc.com.br/pt-br/imprensa/governo-do-estado-oferece-155-mil-vagas-gratuitas-em-cursos-de-tecnologia-e-ia. Acesso em: 12 dez. 2026.
+
+**Fontes do relatório Território e ecossistema**
+
+O relatório `docs/territorio-e-ecossistema.pdf` traz lista própria de referências. As fontes de contexto nele utilizadas incluem:
+
+- **Observatório ACATE 2026:** https://www.acate.com.br/noticias/observatorio-acate-2026-santa-catarina-se-torna-segundo-maior-polo-de-empregos-em-tecnologia-do-brasil/. Acesso em: 22 dez. 2026.
+- **FAPESC, missão e valores:** https://fapesc.sc.gov.br/missao-e-valores/. Acesso em: 22 dez. 2026.
+- **Ranking de Competitividade dos Estados 2026**, Centro de Liderança Pública (CLP) e Tendências Consultoria, citado no relatório com ano, posição e ressalva de indicadores de anos variados.
 
 **Visualização de dados**
 
 - **SCHWABISH, Jonathan.** *Better Data Visualizations: A Guide for Scholars, Researchers, and Wonks*. New York: Columbia University Press, 2021.
 
+**Produção própria relacionada**
+
+CORRÊA DA SILVA, Maria Laura. *Um Olhar de Quem Está no Campo: trajetórias, competências e transformações no trabalho em tecnologia*. Relatório de pesquisa de campo. Novembro de 2026. Disponível em: https://github.com/mlsfinternacional-cpu/06_Um_olhar_de_quem_esta_no_campo. Acesso em: 29 dez. 2026.
+
+Pesquisa exploratória sobre trajetórias profissionais, competências e práticas de uso de IA generativa no trabalho em tecnologia. Utilizada como referência de reflexão sobre uso crítico de IA — seção “Uso crítico da IA”, que informa a postura registrada na declaração de uso de IA generativa deste projeto —, responsabilidade profissional e articulação entre análise quantitativa, qualitativa e comunicação.
+
 **Ferramentas**
 
 - **Bibliotecas e ferramentas:** ver seção Tecnologias e ferramentas.
+- **Fontes tipográficas:** Oswald e Fraunces, Google Fonts, sob SIL Open Font License.
 - <!-- Materiais consultados e contribuições externas, incluindo o apoio de IA generativa registrado acima. -->
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
@@ -517,6 +602,9 @@ Commits pequenos e mensagens objetivas, separados por etapa. A história do repo
 - **Painel Looker Studio:** https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844
 - **Vídeo explicativo (até 3 minutos):** <!-- link -->
 - **Postagem no LinkedIn:** <!-- link -->
+
+
+[↑ Voltar à navegação](#-navegação)
 
 ---
 
