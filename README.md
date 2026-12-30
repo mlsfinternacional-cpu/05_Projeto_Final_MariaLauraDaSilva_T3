@@ -2,10 +2,6 @@
 
 **Maria Laura Corrêa da Silva · T3 · Visualização de Dados e Business Intelligence**
 
-![Fluxo da análise](imagens/fluxo_da_analise.jpeg)
-
-
-
 ---
 
 ## 📌 Navegação
@@ -14,15 +10,14 @@
 |---|---|---|
 | [Objetivo](#-objetivo) | [Análise](#-análise) | [Aplicações de BI](#️-aplicações-de-bi) |
 | [Pergunta](#-pergunta-de-investigação) | [Resultados](#-resultados) | [Comparação](#-comparação-entre-as-ferramentas) |
-| [Escopo](#-escopo-e-resultados-esperados) | [Discussão e conclusão](#-discussão-e-conclusão) | [Links de entrega](#-links-de-entrega) |
-| [Dados](#️-dados) | [Aplicação profissional](#-aplicação-profissional) | [Como executar](#️-como-executar) |
-| [Modelagem](#️-modelagem) | [Limitações](#️-limitações-e-melhorias-futuras) | [Estrutura](#-estrutura) |
-| [Metodologia](#-metodologia) | [Tecnologias](#️-tecnologias-e-ferramentas) | [Versionamento](#-versionamento) |
-| [Glossário](#-glossário) | [Créditos e referências](#-créditos-e-referências) | [Licença](#-licença) |
-
-
-[↑ Voltar à navegação](#-navegação)
-
+| [Escopo](#-escopo-e-resultados-esperados) | [Discussão e conclusão](#-discussão-e-conclusão) | [Como executar](#️-como-executar) |
+| [Dados](#️-dados) | [Insight](#-insight) | [Limitações](#️-limitações-e-melhorias-futuras) |
+| [Modelagem](#️-modelagem) | [Aplicação profissional](#-aplicação-profissional) | [Estrutura](#-estrutura) |
+| [Metodologia](#-metodologia) |  | [Versionamento](#-versionamento) |
+| [Tecnologias](#️-tecnologias-e-ferramentas) |  | [Glossário](#-glossário) |
+|  |  | [Créditos e referências](#-créditos-e-referências) |
+|  |  | [Links de entrega](#-links-de-entrega) |
+|  |  | [Licença](#-licença) |
 ---
 
 ## 🎯 Objetivo
@@ -31,9 +26,9 @@
 
 Analisar a evolução do dispêndio do governo estadual de Santa Catarina em Ciência e Tecnologia (C&T) entre 2000 e 2023, a partir de dados públicos do Ministério da Ciência, Tecnologia e Inovação (MCTI).
 
-**Por que importa:** quem decide e financia ciência em Santa Catarina precisa distinguir crescimento em reais correntes de peso relativo nas receitas. Sem essa régua, um valor recorde pode esconder participação menor no orçamento estadual e posição frágil frente aos vizinhos do Sul.
+**Por que importa:** quem decide e financia ciência em Santa Catarina precisa ler o dispêndio em duas medidas, valores correntes e percentual das receitas totais, e situar o estado frente aos vizinhos do Sul antes de concluir qualquer avanço.
 
-O projeto percorre o caminho completo — conhecimento da fonte, modelagem dimensional, banco SQLite, consultas SQL, análise exploratória em Python e duas frentes de BI, Streamlit e Looker Studio, respondendo à mesma pergunta. A análise é descritiva e não estabelece relações de causa e efeito. A inovação é o campo em que o tema se insere; os indicadores do núcleo medem C&T, não inovação diretamente.
+A análise é descritiva e não estabelece relações de causa e efeito. A inovação é o campo em que o tema se insere; os indicadores do núcleo medem C&T, não inovação diretamente.
 
 > **Trajetória do projeto:** começou como proposta para o projeto avaliativo do Módulo 1, com a estruturação da fonte e a modelagem. Naquela etapa, o edital definiu um dataset específico (base de RH) e o projeto foi pausado. No Módulo 2, com tema livre, foi retomado e reestruturado como projeto final.
 
@@ -77,14 +72,14 @@ Os valores monetários da base são correntes (nominais): em 24 anos, misturam e
 
 ### Contexto de campo
 
-O contexto institucional detalhado será registrado em relatório próprio em `docs/territorio-e-ecossistema.pdf`, separado da evidência quantitativa da base do MCTI. Esta seção resume apenas o enquadramento necessário à leitura do projeto.
+O contexto institucional detalhado está no relatório `docs/territorio-e-ecossistema.pdf`, separado da evidência quantitativa da base do MCTI. Aqui fica apenas o enquadramento necessário à leitura do projeto.
 
 
 Este projeto nasce dentro do ecossistema catarinense de inovação, onde a autora se insere a partir do SCTEC, programa estadual de qualificação profissional executado pelo SENAI/SC, no qual desenvolve este trabalho. Em paralelo, o estado mantém o **SC Mais Inovação**, programa da Secretaria de Estado da Ciência, Tecnologia e Inovação (SCTI) voltado ao fortalecimento do ecossistema nas 21 microrregiões, com centros e agentes de inovação, conexão entre empresas, startups, academia e governo, financiamento, governança e mapeamento de demandas municipais.
 
 São programas de naturezas diferentes: o SCTEC forma pessoas; o SC Mais Inovação articula o território. Este projeto se situa no encontro dos dois — uma análise de dados sobre o financiamento público da ciência catarinense, produzida dentro do próprio ecossistema que ela estuda.
 
-Essas informações entram como **contexto qualitativo para a interpretação**, sem serem incorporadas à série do MCTI como dados quantitativos: de um lado, o que os dados públicos mostram sobre o dispêndio em C&T; do outro, como a política de inovação está sendo apresentada e operacionalizada no território.
+Essas informações entram como **contexto qualitativo para a interpretação**, sem serem incorporadas à série do MCTI como dados quantitativos.
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -123,7 +118,7 @@ Essas informações entram como **contexto qualitativo para a interpretação**,
 
 A base não contém dados pessoais. O arquivo `docs/referencias/MCTI/Leiame.txt` é o leiame oficial que a acompanha.
 
-**Série histórica fechada, 2000–2023, fonte única MCTI:** trata-se de série encerrada no recorte analisado, sem atualização contínua; por isso os painéis informam fonte, período e valores correntes, e não data de última atualização. **Por que uma única fonte:** os Indicadores do MCTI são a série oficial brasileira de dispêndio em C&T, com metodologia documentada e comparabilidade entre estados e ao longo do tempo — o que a pergunta exige. As fontes primárias dessa consolidação não são refeitas aqui (Balanços Gerais, levantamentos das secretarias, dados de receitas), pois isso perderia a padronização que permite comparar SC, PR, RS, Sul e o total dos governos estaduais do mesmo jeito. Em verificação de 12 de dezembro de 2026, o SC Mais Inovação disponibilizava guias e números de atividade, sem relatório ou base aberta de dispêndio em C&T; por isso entra como contexto qualitativo, não como fonte quantitativa concorrente.
+**Série histórica fechada, 2000–2023, fonte única MCTI:** trata-se de série encerrada no recorte analisado, sem atualização contínua; por isso os painéis informam fonte, período e valores correntes, e não data de última atualização. **Por que uma única fonte:** os Indicadores do MCTI são a série oficial brasileira de dispêndio em C&T, com metodologia documentada e comparabilidade entre estados e ao longo do tempo — o que a pergunta exige. As fontes primárias dessa consolidação não são refeitas aqui (Balanços Gerais, levantamentos das secretarias, dados de receitas), pois isso perderia a padronização que permite comparar SC, PR, RS, Sul e o total dos governos estaduais do mesmo jeito.
 
 Estruturas centrais:
 
@@ -186,7 +181,7 @@ erDiagram
 
 O campo `VALOR` é numérico e sua interpretação depende de `TIPO_INDICADOR` (`Numero`, `Percentual`, `Valor_Corrente_BRL`, `Valor_Corrente_USD`, `Valor_Deflacionada_BRL`). Valores de tipos diferentes não são somados entre si. A carga do XLSX para o SQLite é feita por `carga_sqlite.py`; as colunas do banco são em maiúsculas, como no diagrama.
 
-**Onde está Santa Catarina no modelo?** Na fonte, a UF está codificada no próprio indicador, no padrão `..._REG_<região>_<UF>` (ex.: `DISP_EST_CT_REG_S_SC`). O ETL usa uma **lista explícita de 25 indicadores** — não um filtro por sufixo: 5 de Santa Catarina (C&T, P&D e ACTC em valor corrente, mais C&T e P&D em percentual das receitas totais) e os mesmos 5 para Paraná, Rio Grande do Sul, Região Sul e Brasil — total dos governos estaduais. O Brasil entra como quadro de fechamento, no mesmo conceito estadual dos demais territórios: soma dos governos estaduais a partir dos Balanços Gerais, sem dispêndio federal ou empresarial. Na inspeção da base, os 25 códigos foram conferidos no catálogo e na tabela de valores: série completa de 2000 a 2023, 600 registros, sem faltantes e sem duplicados. A nomenclatura da fonte tem duas particularidades registradas: a Região Sul usa o sufixo `_REG_S` e o percentual das receitas do total estadual usa `_TOT_PCRT`. O catálogo tem oito indicadores catarinenses do grupo `Estadual`, com série de 2000 a 2023; os três restantes (orçamento executado em P&D, pós-graduação e UDESC) ficam como complemento, fora do núcleo.
+**Onde está Santa Catarina no modelo?** Na fonte, a UF está codificada no próprio indicador, no padrão `..._REG_<região>_<UF>` (ex.: `DISP_EST_CT_REG_S_SC`). O ETL usa uma **lista explícita de 25 indicadores** — não um filtro por sufixo: 5 de Santa Catarina (C&T, P&D e ACTC em valor corrente, mais C&T e P&D em percentual das receitas totais) e os mesmos 5 para Paraná, Rio Grande do Sul, Região Sul e Brasil — total dos governos estaduais. Na inspeção da base, os 25 códigos foram conferidos no catálogo e na tabela de valores: série completa de 2000 a 2023, 600 registros, sem faltantes e sem duplicados. A nomenclatura da fonte tem duas particularidades registradas: a Região Sul usa o sufixo `_REG_S` e o percentual das receitas do total estadual usa `_TOT_PCRT`. O catálogo tem oito indicadores catarinenses do grupo `Estadual`, com série de 2000 a 2023; os três restantes (orçamento executado em P&D, pós-graduação e UDESC) ficam como complemento, fora do núcleo.
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -226,13 +221,11 @@ As consultas SQL relacionam as estruturas do modelo, aplicam o recorte, organiza
 | Git / GitHub | Versionamento e publicação do repositório |
 | VS Code | Ambiente de desenvolvimento do projeto |
 
-A ferramenta proprietária escolhida é o Looker Studio: gratuita, integrada ao ecossistema Google e adequada a painéis de síntese compartilháveis por link.
-
 Documentação oficial: [Python](https://docs.python.org/pt-br/3/) · [Pandas](https://pandas.pydata.org/docs/) · [SQLite](https://www.sqlite.org/docs.html) · [Seaborn](https://seaborn.pydata.org/) · [Streamlit](https://docs.streamlit.io/) · [Plotly](https://plotly.com/python/) · [Looker Studio](https://support.google.com/looker-studio)
 
 ### Declaração de uso de IA generativa
 
-O desenvolvimento deste projeto contou com o apoio de ferramentas de IA generativa — ChatGPT (OpenAI), Muse (Meta) e Claude (Anthropic) — utilizadas entre ago/2026 e jan/2027, e integradas ao fluxo de trabalho em diferentes etapas: organização do repositório, adequação e conferência de conformidade com o edital, documentação, exploração e discussão de alternativas analíticas, revisão de código e apoio à interpretação.
+O desenvolvimento deste projeto contou com o apoio de ferramentas de IA generativa — ChatGPT (OpenAI), Muse (Meta) e Claude (Anthropic) — utilizadas entre ago/2026 e jan/2027, e integradas ao fluxo de trabalho em diferentes etapas: organização do repositório, adequação e conferência de conformidade com o edital, documentação, exploração e discussão de alternativas analíticas, revisão de código, apoio à interpretação e edição do vídeo de apresentação.
 
 As ferramentas foram utilizadas como recursos de assistência, exploração e interlocução, sem substituir o conhecimento técnico, a avaliação crítica ou o julgamento da autora. As decisões metodológicas e analíticas, a seleção e validação das evidências e a interpretação dos resultados permaneceram sob sua responsabilidade.
 
@@ -287,8 +280,6 @@ Resultados da análise exploratória. A evidência de cada achado está no noteb
 | 2022 | 780,9 | 494,1 | 286,8 | 63,3% | 1,32% |
 | 2023 | **904,8** | 617,2 | 287,6 | **68,2%** | 1,53% |
 
-> Os valores em reais são correntes. A leitura no tempo usa o percentual das receitas totais; os valores em R$ servem à composição e à comparação no mesmo ano.
-
 ### Evolução
 
 O dispêndio estadual de Santa Catarina em C&T saiu de R$ 5,6 milhões correntes em 2000 para R$ 904,8 milhões em 2023. A trajetória tem três tempos: valores baixos e oscilantes até 2007, salto em 2008, de R$ 83,3 milhões para R$ 278,0 milhões, e crescimento quase contínuo depois, com retrações em 2016 e patamar entre 2017 e 2020, antes da aceleração final.
@@ -325,26 +316,34 @@ Pelo percentual das receitas totais, o Paraná sustenta o maior peso em C&T dura
 
 ![Peso do dispêndio em C&T nas receitas de Santa Catarina, Paraná, Rio Grande do Sul, Região Sul e total dos governos estaduais, 2000 a 2023](imagens/posicao-relativa.png)
 
-### Insight
-
-O valor em reais, isoladamente, não explica o esforço do estado em ciência e tecnologia.
-
-Em reais correntes, o dispêndio cresce quase sem parar. No peso nas receitas, a prioridade relativa foi maior no fim dos anos 2000 do que em 2023: mais dinheiro, menor parcela das receitas. Diante de um número absoluto, as perguntas são de quanto, comparado com quando e comparado com quem.
-
-
 [↑ Voltar à navegação](#-navegação)
 
 ---
 
 ## 💬 Discussão e conclusão
 
-A pergunta foi como se comportou, entre 2000 e 2023, o dispêndio estadual de Santa Catarina em Ciência e Tecnologia, e como ele se compara ao Paraná, ao Rio Grande do Sul e à Região Sul. A resposta, em uma frase, é a manchete deste trabalho: mais recursos em valores correntes, menor peso relativo nas receitas. Em 2023, o dispêndio foi de R$ 904,8 milhões correntes e 1,53% das receitas totais, abaixo do pico de 2,63% em 2009 e da Região Sul no mesmo ano, 1,59%. Essa diferença entre volume e peso relativo é a principal chave de leitura do estudo.
+A pergunta foi como se comportou, entre 2000 e 2023, o dispêndio estadual de Santa Catarina em Ciência e Tecnologia, e como ele se compara ao Paraná, ao Rio Grande do Sul e à Região Sul. A resposta, em uma frase, é a manchete deste trabalho: mais recursos, menor peso relativo. Em 2023, o dispêndio foi de R$ 904,8 milhões correntes e 1,53% das receitas totais, abaixo do pico de 2,63% em 2009 e da Região Sul no mesmo ano, 1,59%.
 
-**Interpretação e limites.** A trajetória apresenta descontinuidades que não podem ser explicadas apenas pelos indicadores disponíveis. O salto de 2008 permanece sem causa identificada: pode refletir esforço real, reclassificação ou mudança de cobertura. Em 2013, o dispêndio subiu 13,8% e o crescimento da receita implícita foi de 53,6%, aproximadamente 5,6 vezes a mediana anual de crescimento de 9,5% observada no período, com altas semelhantes nos demais territórios, o que sugere, sem provar, mudança de cobertura ou de definição da receita. São sinais que justificam investigação adicional e cautela na comparação temporal, não atribuição de causas. Esta análise descritiva não estabelece causalidade, não mede impacto de políticas e não avalia programas posteriores ao fim da série.
+**Interpretação e limites.** A trajetória apresenta descontinuidades que os indicadores disponíveis não explicam: o salto de 2008 e a quebra da receita implícita em 2013, detalhados em Resultados. São sinais que justificam investigação adicional e cautela na comparação temporal, não atribuição de causas. Esta análise descritiva não estabelece causalidade, não mede impacto de políticas e não avalia programas posteriores ao fim da série.
 
 **Contexto.** O número não mora sozinho. O dispêndio estadual em C&T ganha significado quando lido no território e no ecossistema de ciência, tecnologia e inovação de Santa Catarina: quem decide, quem financia, quem produz conhecimento, quem articula e onde cada ator se posiciona nesse mapa. Esse aprofundamento, com observação, registro institucional e interpretação separados, está no relatório *Território e ecossistema*. O contexto não substitui a evidência da série histórica nem autoriza concluir relação entre crescimento do setor e dispêndio público.
 
-**Conclusão e recomendação.** A investigação deixa uma referência para leituras futuras: acompanhar o volume de recursos é importante, mas compreender sua participação nas receitas e sua distribuição entre P&D e ACTC oferece perspectiva mais consistente. Para quem decide e financia, ficam três perguntas diante de qualquer número: quanto, comparado com quando e comparado com quem? Quando a série do MCTI avançar para além de 2023, será prudente parear o dispêndio com o contexto institucional e econômico no mesmo ano, sem inferir causalidade. Até lá, este trabalho deixa a linha de base: a trajetória que antecede as políticas recentes e permite, no futuro, observar o movimento com a mesma régua.
+**Conclusão e recomendação.** Quando a série do MCTI avançar para além de 2023, será prudente parear o dispêndio com o contexto institucional e econômico no mesmo ano, sem inferir causalidade. Até lá, este trabalho deixa a linha de base: a trajetória que antecede as políticas recentes e permite, no futuro, observar o movimento com a mesma régua.
+
+
+[↑ Voltar à navegação](#-navegação)
+
+---
+
+---
+
+## 💡 Insight
+
+O valor em reais, isoladamente, não explica o esforço do estado em ciência e tecnologia.
+
+A leitura completa junta três medidas: o volume em reais correntes, o peso nas receitas totais e a divisão entre P&D e ACTC. Cada uma conta uma parte da história, e nenhuma, sozinha, sustenta a conclusão.
+
+Para quem decide e financia, ficam três perguntas diante de qualquer número: quanto, comparado com quando e comparado com quem?
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -361,7 +360,7 @@ O acesso seria separado por função: edição restrita a quem mantém, leitura 
 
 O valor potencial é transformar publicação anual em leitura comparável para decisão, sem depender de memória individual. Os riscos são mudança de definição na fonte, leitura causal indevida, mistura de dado interno sem origem registrada e painel desatualizado apresentado como atual.
 
-Mantida essa governança, a troca de ferramenta não muda a investigação. O que se preserva é a régua: quanto, comparado com quando e comparado com quem.
+Mantida essa governança, a troca de ferramenta não muda a investigação. O que se preserva é o critério de leitura: volume, peso nas receitas e posição relativa.
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -374,12 +373,12 @@ Mantida essa governança, a troca de ferramenta não muda a investigação. O qu
 
 As duas aplicações de BI respondem à mesma pergunta, a partir da mesma base tratada: Looker Studio, painel de decisão; Streamlit, ambiente de exploração.
 
-- **Streamlit:** [Scout Journal · Edição C&T](https://scout-journal-ct.streamlit.app)
 - **Looker Studio:** [Dispêndio estadual em C&T — Santa Catarina](https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844)
-
-**Streamlit, funcionalidades e navegação:** capa Scout Journal com manchete, radar e indicadores; portas 01 Trajetória, 02 Composição, 03 Ritmo e 04 Contexto com texto, gráfico interativo e ressalva; porta Território e ecossistema com relatório em PDF para leitura e download; botão voltar à capa ao fim de cada porta. Fonte, período e valores correntes aparecem no rodapé.
+- **Streamlit:** [Scout Journal · Edição C&T](https://scout-journal-ct.streamlit.app)
 
 **Looker Studio, funcionalidades e navegação:** página única com cartões de 2023 e blocos Trajetória, Composição, Ritmo e Contexto; seletor de período no topo; clicar em um ano filtra a página inteira, desfazer no X da etiqueta. Cartões fixos de 2023 podem mostrar ausência de dados quando outro ano está filtrado.
+
+**Streamlit, funcionalidades e navegação:** capa Scout Journal com manchete, radar e indicadores; portas 01 Trajetória, 02 Composição, 03 Ritmo e 04 Contexto com texto, gráfico interativo e ressalva; porta Território e ecossistema com relatório em PDF para leitura e download; botão voltar à capa ao fim de cada porta. Fonte, período e valores correntes aparecem no rodapé.
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -436,7 +435,7 @@ streamlit run app.py
 
 Sem credenciais, sem `.env`: a aplicação lê apenas arquivos versionados do repositório.
 
-O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte dos 25 indicadores por lista explícita e grava a base tratada em `data/processed/dispendio_ct_tratado.csv`, a mesma lida pela EDA, pelo Streamlit e pelo Looker Studio. Decisões do ETL registradas: 51 registros ausentes na fonte foram excluídos por não tocarem os 25 indicadores do núcleo, 27 sem indicador e 24 sem valor; tipos foram padronizados, duplicidades verificadas e a lista explícita de indicadores define o recorte, sem inferir inclusão por nome parecido. A base tratada final tem 600 registros completos, 2000–2023, sem faltantes nem duplicados no recorte.
+O `src/transform.py` lê `data/INDICADORES_CeT_PUB_2025.xlsx`, aplica o recorte dos 25 indicadores por lista explícita e grava a base tratada em `data/processed/dispendio_ct_tratado.csv`, a mesma lida pela EDA, pelo Streamlit e pelo Looker Studio. Decisões do ETL registradas: 51 registros ausentes na fonte foram excluídos por não tocarem os 25 indicadores do núcleo, 27 sem indicador e 24 sem valor; tipos foram padronizados, duplicidades verificadas e a lista explícita de indicadores define o recorte, sem inferir inclusão por nome parecido.
 
 O `carga_sqlite.py` lê a mesma planilha e gera o banco SQLite em `data/`, com `DIM_INDICADOR`, `DIM_ANO` e `FATO_INDICADORES_VALOR`. A `DIM_TERRITORIO` é derivada na transformação (`src/transform.py`), não na carga. O banco é regenerável e não é versionado.
 
@@ -449,17 +448,14 @@ O `carga_sqlite.py` lê a mesma planilha e gera o banco SQLite em `data/`, com `
 
 
 
-- A análise é descritiva e não estabelece causalidade.
-- A série termina em 2023, embora a publicação da base seja de 2025. Há um desencontro de calendário com o contexto: o SC Mais Inovação foi lançado em 2024 e o SCTEC em dezembro de 2025, com turmas a partir de 2026 — nenhum gasto desses programas aparece nos dados. O projeto lê a trajetória que os antecede: a linha de base para leituras futuras da série, sem avaliar efeitos ou impacto dos programas.
+- A série termina em 2023, embora a publicação da base seja de 2025. Há um desencontro de calendário com o contexto: o SC Mais Inovação foi lançado em 2024 e o SCTEC em dezembro de 2025, com turmas a partir de 2026 — nenhum gasto desses programas aparece nos dados. Sem avaliar efeitos ou impacto dos programas.
 - Os valores monetários são correntes (nominais); a evolução é lida pelo percentual das receitas totais, e os valores em R$ servem à composição e à comparação no mesmo ano.
 - Comparar estados em valores absolutos seria injusto pelo tamanho diferente de cada um; a posição relativa usa o percentual das receitas totais.
 - Dispêndio em C&T não é investimento em educação: o ensino básico e médio da rede estadual é despesa da função orçamentária Educação e fica fora desta régua. O levantamento do MCTI capta secretarias de C&T, fundações de amparo à pesquisa, institutos de pesquisa, universidades estaduais e projetos da função Ciência e Tecnologia; o ensino superior entra pela parcela de pesquisa e pós-graduação.
 - A interpretação de cada valor depende do tipo do indicador; valores correntes e deflacionados não são diretamente comparáveis sem tratamento.
 - Santa Catarina está dentro da Região Sul e do total dos governos estaduais do Brasil; os agregados não são territórios independentes para soma ou comparação como se fossem pares.
-- O contexto de campo é qualitativo e não substitui a evidência da série histórica.
-- <!-- Completar com lacunas de dados, possíveis vieses e limitações observadas na análise. -->
 
-**Melhorias futuras:** <!-- melhorias técnicas e análises futuras. --> Uma delas já está desenhada: quando a série do MCTI avançar para além de 2023, cruzar o dispêndio com o movimento das políticas públicas que hoje são apenas contexto — SC Mais Inovação, SCTEC e os centros de inovação nas microrregiões. É “subir o drone e observar o movimento”: sair da série isolada e enxergar o ecossistema inteiro, com o financiamento de um lado e a articulação territorial do outro, sem inferir causalidade entre eles.
+**Melhorias futuras:** uma delas já está desenhada: quando a série do MCTI avançar para além de 2023, cruzar o dispêndio com o movimento das políticas públicas que hoje são apenas contexto — SC Mais Inovação, SCTEC e os centros de inovação nas microrregiões. É “subir o drone e observar o movimento”: sair da série isolada e enxergar o ecossistema inteiro, com o financiamento de um lado e a articulação territorial do outro, sem inferir causalidade entre eles. Outra melhoria é deflacionar os valores correntes com índice externo documentado, como segunda fonte declarada.
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -490,7 +486,6 @@ O `carga_sqlite.py` lê a mesma planilha e gera o banco SQLite em `data/`, com `
 ├── imagens/
 │   ├── composicao-pd-actc.png
 │   ├── evolucao-dispendio.png
-│   ├── fluxo_da_analise.jpeg
 │   ├── peso-nas-receitas.png
 │   ├── posicao-relativa.png
 │   └── radar-cti.png
@@ -505,6 +500,7 @@ O `carga_sqlite.py` lê a mesma planilha e gera o banco SQLite em `data/`, com `
 ├── .gitignore
 ├── app.py
 ├── carga_sqlite.py
+├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
@@ -520,7 +516,7 @@ O `carga_sqlite.py` lê a mesma planilha e gera o banco SQLite em `data/`, com `
 
 Commits pequenos e mensagens objetivas, separados por etapa. A história do repositório registra a origem no Módulo 1, a pausa e a retomada como projeto final do Módulo 2.
 
-**Branches:** `develop` é a branch de trabalho; cada etapa nasce numa branch própria (`feature/conhecer-dados`, `feature/etl`, `feature/eda`, `feature/streamlit`, `feature/looker`) e é integrada à `develop` ao fechar; `main` é a branch estável de entrega, atualizada a partir da `develop` nos marcos do projeto.
+**Branches:** `develop` é a branch padrão. As etapas foram registradas em branches próprias: `feature/conhecer-dados`, `feature/qualidade-base`, `feature/eda` e `feature/streamlit`. O ETL entrou na `feature/eda`, junto da análise que ele alimenta, e o Looker Studio, por ser painel externo, não teve branch própria: seu registro, link e capturas estão em `bi/`. As branches de etapa foram mantidas sem integração durante o desenvolvimento, preservando o histórico de cada fase até o fechamento da entrega.
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -585,9 +581,7 @@ Pesquisa exploratória sobre trajetórias profissionais, competências e prátic
 
 **Ferramentas**
 
-- **Bibliotecas e ferramentas:** ver seção Tecnologias e ferramentas.
 - **Fontes tipográficas:** Oswald e Fraunces, Google Fonts, sob SIL Open Font License.
-- <!-- Materiais consultados e contribuições externas, incluindo o apoio de IA generativa registrado acima. -->
 
 
 [↑ Voltar à navegação](#-navegação)
@@ -598,8 +592,8 @@ Pesquisa exploratória sobre trajetórias profissionais, competências e prátic
 
 
 
-- **Aplicação Streamlit:** https://scout-journal-ct.streamlit.app
 - **Painel Looker Studio:** https://datastudio.google.com/reporting/3bfbe4c6-4d86-4826-b46b-569e0325c844
+- **Aplicação Streamlit:** https://scout-journal-ct.streamlit.app
 - **Vídeo explicativo (até 3 minutos):** <!-- link -->
 - **Postagem no LinkedIn:** <!-- link -->
 
@@ -612,4 +606,4 @@ Pesquisa exploratória sobre trajetórias profissionais, competências e prátic
 
 
 
-Os dados são do MCTI, base pública de dados abertos de livre utilização com citação da fonte, conforme registrado na seção Dados. <!-- Definir a licença do código e dos textos deste projeto. -->
+O código e a documentação deste projeto estão sob a licença MIT, no arquivo `LICENSE`. Os dados são do MCTI, base pública de dados abertos de livre utilização com citação da fonte, conforme registrado na seção Dados.
